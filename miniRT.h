@@ -1,0 +1,148 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   miniRT.h                                           :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: lasoubai <lasoubai@student.1337.ma>        +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2025/09/11 07:35:24 by lasoubai          #+#    #+#             */
+/*   Updated: 2026/01/06 21:21:11 by lasoubai         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
+
+
+#ifndef MINIRT_H
+#define MINIRT_H
+
+#include <stdio.h>
+#include <unistd.h>
+#include <stdlib.h>
+#include <fcntl.h>
+#include "gnl/get_next_line.h"////////////////////
+#include "./libft/libft.h"/////////////
+#include "send_ray/ma.h"///////////
+#include "mlx.h"
+#include "./minilibx-linux/mlx.h"
+#include <stdlib.h>
+#include<math.h>
+
+#define PI 3.14
+#define H 800
+#define W 800
+
+
+typedef struct s_color
+{
+    float r;
+    float g;
+    float b;
+}t_color;
+
+typedef struct s_coord
+{
+    t_vect right;
+    t_vect up;
+    t_vect forward;    
+    
+}t_coord;
+
+typedef struct s_ray
+{
+    t_vect direct;
+    t_vect origine;
+    float t;
+}t_ray;
+
+typedef struct s_ambient
+{
+    float ratio;
+    t_color color;
+}t_ambient;
+
+typedef struct s_camera
+{
+    t_vect posit;
+    t_vect forward;
+    float  Fov;
+}t_camera;
+
+typedef struct s_light
+{
+    t_vect posit;
+    float ratio;
+    t_color color;
+}t_light;
+
+typedef struct s_sp
+{
+    t_vect center;
+    float ray;
+    t_color color;
+}t_sp;
+
+typedef struct s_pl
+{
+    t_vect posit;
+    t_vect normal_v;
+    t_color color;
+}t_pl;
+
+typedef struct s_cy
+{
+    t_vect center;
+    t_vect axis_v;
+    t_color color;
+    float ray;// d/ 2
+    float height;
+}t_cy;
+
+typedef struct s_info
+{
+    t_ambient  Ambient;
+    t_camera camera;
+    t_light light;
+    t_sp sp;
+    t_pl pl;
+    t_cy cy;
+}t_info;
+
+// creat new header for object
+
+
+//  ************ parssing ************
+
+int check_store_A(char **sp_line, t_info **scene_inf);
+int check_stor_c(char **sp_line, t_info **scene_inf);
+int check_store_l(char **sp_line, t_info **scene_inf);
+int pars(char *line , t_info **scene_inf);
+int read_file(char *file,t_info **scene_info);
+int check_store_sp(char **sp_line, t_info **scene_inf);
+int check_store_pl(char **sp_line, t_info **scene_inf);
+int check_store_cy(char **sp_line, t_info **scene_inf);
+//  ------ parssing utils ------
+
+float ft_atof(char *str);
+int check_file_name(char *str);
+void store_info_sp(t_info **scene_inf,char **sp_coord,char **sp_color);
+void store_light_info(char **sp_light_p, char **sp_color, t_info **scene_inf);
+void store_camera_info(t_info **scene_inf, char **sp_coord, char **sp_n_v);
+int check_num(char *str);
+int check_nb_arg(char **line, int m);
+int  check_color(float r, float g, float b);
+int check_coord(float x, float y, float z);
+void   store_cy_info(t_info **scene_inf,char** sp_coord,char **sp_nrml_v,char **sp_color);
+void  store_pl_info(t_info **scene_inf,char **sp_coord,char **sp_nrml_v,char **sp_color);
+
+
+// ============== send ray =========
+
+t_ray send_ray(float x, float y, t_info info);
+int  check_cy_inters(t_cy *cy,t_ray ray );
+
+
+
+
+
+
+#endif
