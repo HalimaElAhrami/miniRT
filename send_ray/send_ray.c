@@ -30,15 +30,15 @@ t_vect  find_pxel_in_view_port(float x, float y, t_info info)
     float S;
     
     S = (float)tan((float)((info.camera.Fov / 2 )* (PI / 180 )));//{Radians} = {Degrees} * (pi} / {180} 
-    ratio = W / H;
+    ratio = (float)W /(float) H;//halima
     x = (x + 0.5) / W;//persentage of x from the width
     y = (y + 0.5) / H;// same """"""""""""
     
     //[a,b] = [0,1] ==> [c,d] = [-1,1] for x ; ==>[c,d] = [1,-1] for y; f(x) = c + (x-a) * (d - c / b - a)
-
     Pixel_to_3d.x = x * 2 - 1;
     Pixel_to_3d.y = 1 + y * (-2);
-    
+    // Pixel_to_3d.z = 1;//halima
+
     Pixel_to_3d.x *= ratio * S;
     Pixel_to_3d.y *= S;
     return(Pixel_to_3d);
@@ -77,20 +77,15 @@ t_ray send_ray(float x, float y, t_info info)
     float t;
     
     px_pos = find_pxel_in_view_port(x,y,info);// return vect to the position in port of view => implemment
-
-    
     camera_coord = find_camera_coord(info.camera);
 
+    ray.direct = add_vect(add_vect(scalar(camera_coord.right, px_pos.x),scalar(camera_coord.up, px_pos.y)),camera_coord.forward);
 
-
-    //Ray_Dir = (Right * Px) + (Up * Py) + Forward
-    ray.direct = add_vect(scalar(camera_coord.right, px_pos.x),scalar(camera_coord.up, px_pos.y)); //check ray direction if it the right implem 
-    //    printf("x ====%f    y === %f     z = %f\n",ray.direct.x,ray.direct.y,ray.direct.z);
-
-
-    
-    ray.direct =  add_vect(scalar(camera_coord.forward,px_pos.z),ray.direct );// projection to know the position of the px && py in camera coord (camera view) 
-    //px.cx + py.cy + z && normilize it
+    // //Ray_Dir = (Right * Px) + (Up * Py) + Forward
+    // ray.direct = add_vect(scalar(camera_coord.right, px_pos.x),scalar(camera_coord.up, px_pos.y)); //check ray direction if it the right implem 
+    // //    printf("x ====%f    y === %f     z = %f\n",ray.direct.x,ray.direct.y,ray.direct.z);
+    // ray.direct =  add_vect(scalar(camera_coord.forward,px_pos.z),ray.direct );// projection to know the position of the px && py in camera coord (camera view) 
+    // //px.cx + py.cy + z && normilize it
     
     
     ray.origine = info.camera.posit;
@@ -107,10 +102,8 @@ t_ray send_ray(float x, float y, t_info info)
         ray.t = t;
         return(ray);
     }
-    
-        ray.t = 0;
-        return(ray);
-
+    ray.t = 0;
+    return(ray);
 }
 
 // When you calculate a cross product, the computer does many small 

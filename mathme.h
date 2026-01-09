@@ -24,6 +24,7 @@ typedef struct s_color{
 	float g;
 	float b;
 } t_color;
+
 typedef struct s_spher{
 	t_vect	*o;
 	float	r;

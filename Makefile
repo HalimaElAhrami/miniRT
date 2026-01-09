@@ -10,7 +10,8 @@ LMLX = -I/usr/include/minilibx-linux -L/usr/include/minilibx-linux -lmlx_Linux -
 
 SRC= send_ray/main.c parssing/read_file.c parssing/utils.c parssing/check_fcts.c \
 	parssing/pars.c gnl/get_next_line.c gnl/get_next_line_utils.c \
-	parssing/check_obj.c send_ray/send_ray.c send_ray/vector.c  send_ray/cylindre.c
+	parssing/check_obj.c send_ray/send_ray.c send_ray/vector.c  send_ray/cylindre.c\
+	send_ray/ligth.c send_ray/ray.c
 
 
 OBJ= $(SRC:.c=.o)

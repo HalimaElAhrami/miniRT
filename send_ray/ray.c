@@ -1,5 +1,5 @@
 #include "../mathme.h"
-
+#include "../miniRT.h"
 // c : camera
 
 t_vect *RayEquation(t_vect *c, t_vect *d, int t)

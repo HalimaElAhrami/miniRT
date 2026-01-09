@@ -74,6 +74,11 @@ typedef struct s_light
     t_color color;
 }t_light;
 
+typedef struct s_ligt{
+	t_vect *l;
+	t_color *col;
+} t_ligt;
+
 typedef struct s_sp
 {
     t_vect center;
@@ -102,6 +107,7 @@ typedef struct s_info
     t_ambient  Ambient;
     t_camera camera;
     t_light light;
+    t_ligt  ligt;
     t_sp sp;
     t_pl pl;
     t_cy cy;
@@ -138,9 +144,9 @@ void  store_pl_info(t_info **scene_inf,char **sp_coord,char **sp_nrml_v,char **s
 // ============== send ray =========
 
 t_ray send_ray(float x, float y, t_info info);
-int  check_cy_inters(t_cy *cy,t_ray ray );
+float  check_cy_inters(t_cy *cy,t_ray ray );
 
-
+t_color *sphereligth(t_sp *s,t_vect *c, t_vect *d, t_light *light, t_ambient *ambl);
 
 
 
