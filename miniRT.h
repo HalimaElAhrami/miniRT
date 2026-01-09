@@ -21,7 +21,7 @@
 #include <fcntl.h>
 #include "gnl/get_next_line.h"////////////////////
 #include "./libft/libft.h"/////////////
-#include "send_ray/ma.h"///////////
+// #include "send_ray/ma.h"///////////
 #include "mlx.h"
 #include "./minilibx-linux/mlx.h"
 #include <stdlib.h>
@@ -31,13 +31,31 @@
 #define H 800
 #define W 800
 
+typedef struct s_vect{
+	float x;
+	float y;
+	float z;
+} t_vect;
+
+typedef struct s_point{
+	int x;
+	int y;
+	int z;
+} t_point;
 
 typedef struct s_color
 {
-    float r;
-    float g;
-    float b;
+    int r;
+    int g;
+    int b;
 }t_color;
+
+// typedef struct s_plan{
+
+// 	t_vect poit;
+// 	t_vect norm;
+// 	t_color col;
+// } t_plan;
 
 typedef struct s_coord
 {
@@ -74,14 +92,15 @@ typedef struct s_light
     t_color color;
 }t_light;
 
-typedef struct s_ligt{
-	t_vect *l;
-	t_color *col;
-} t_ligt;
+// typedef struct s_ligt{
+// 	t_vect l;
+// 	// t_color *col;
+// } t_ligt;
 
 typedef struct s_sp
 {
     t_vect center;
+    t_ray rayt;
     float ray;
     t_color color;
 }t_sp;
@@ -107,7 +126,6 @@ typedef struct s_info
     t_ambient  Ambient;
     t_camera camera;
     t_light light;
-    t_ligt  ligt;
     t_sp sp;
     t_pl pl;
     t_cy cy;
@@ -145,9 +163,21 @@ void  store_pl_info(t_info **scene_inf,char **sp_coord,char **sp_nrml_v,char **s
 
 t_ray send_ray(float x, float y, t_info info);
 float  check_cy_inters(t_cy *cy,t_ray ray );
+// ------------------------------------------------------------------------------------------------------------------
 
-t_color *sphereligth(t_sp *s,t_vect *c, t_vect *d, t_light *light, t_ambient *ambl);
+t_vect	add_vect(t_vect v1,t_vect v2);
+t_vect	sub_vect(t_vect v1,t_vect v2);
+t_vect	scalar(t_vect v, float k);
+t_vect	normalization(t_vect v);
+t_vect	cross(t_vect v, t_vect w);
+float	magnaitude(t_vect v);
+float	dot(t_vect v, t_vect w);
 
+
+t_vect RayEquation(t_vect c, t_vect d, int t);
+float sphere(t_sp s, t_ray ray);
+float plan(t_pl pl, t_ray ray);
+t_color *sphereligth(t_sp s, t_light light, t_ambient ambl);
 
 
 

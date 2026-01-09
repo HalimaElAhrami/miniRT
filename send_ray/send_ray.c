@@ -93,7 +93,7 @@ t_ray send_ray(float x, float y, t_info info)
     ray.direct = normalization(ray.direct);
 //    printf("x ====%f    y === %f     z = %f\n",ray.direct.x,ray.direct.y,ray.direct.z);
    
-    t = check_cy_inters(&info.cy,ray); // revise the cilindre eq and the implement ==>  re implement to unsur my understanding
+    // t = check_cy_inters(&info.cy,ray); // revise the cilindre eq and the implement ==>  re implement to unsur my understanding
 //    printf("t ====%f\n",t);
    
    

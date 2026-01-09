@@ -27,31 +27,135 @@ t_info  *init_info(void)
     return (info);
 }
 
+int  valid_rgb(int  r , int  g,int b)
+{
+    return(r <<  16 | g << 8 | b);
+}
+
+// void ft_pixl(int x, int y, t_mlx *mx, t_info *scene_info)
+// {
+
+
+//      t_ray ray;
+//     t_color *color;
+
+//     ray = send_ray(x, y, *scene_info);
+//     ray.t = sphere(scene_info->sp, ray);  // حسبنا t
+
+//     if (ray.t > 0)
+//     {
+//         scene_info->sp.rayt = ray;
+
+//         color = sphereligth(scene_info->sp,
+//                             scene_info->light,
+//                             scene_info->Ambient);
+
+//         int r = color->r * 255;
+//         int g = color->g * 255;
+//         int b = color->b * 255;
+
+//         if (r > 255) r = 255;
+//         if (g > 255) g = 255;
+//         if (b > 255) b = 255;
+
+//         int mlx_color = valid_rgb(r, g, b);
+//         mlx_pixel_put(mx->mlx_c, mx->mlx_w, x, y, mlx_color);
+
+//         free(color);
+//     }
+    // t_ray ray;
+    // t_color *color;
+    // // float t;
+    // float  t_sp;
+    // float  t_cy;
+    // float t_pl;
+
+    // ray = send_ray(x, y, *scene_info);
+    // scene_info->sp.rayt.t = sphere(scene_info->sp, ray);
+    // t_cy = check_cy_inters(&scene_info->cy,ray);
+    // t_pl =  plan(scene_info->pl, ray);
+    // if (scene_info->sp.rayt.t > 0)
+    // {
+    //     scene_info->sp.rayt = ray;
+    //     color = sphereligth(scene_info->sp, scene_info->light, scene_info->Ambient);
+    //     int r = color->r * 255;
+    //     int g = color->g * 255;
+    //     int b = color->b * 255;
+
+    //     if (r > 255) r = 255;
+    //     if (g > 255) g = 255;
+    //     if (b > 255) b = 255;
+
+    //     int mlx_color = valid_rgb(r, g, b);
+    //     mlx_pixel_put(mx->mlx_c, mx->mlx_w, x, y, mlx_color);
+    // }
+
+    
+    // int col = 0x000000;
+
+    // if (t_sp > 0)
+    //     col = valid_rgb(color->r,color->g,color->b);        // sphere
+    // if (t_cy > 0 && (t_sp <= 0 || t_cy < t_sp))
+    //     col = 0x00FF00;        // cylinder
+    // if (t_pl > 0 && (t_sp <= 0 || t_pl < t_sp) && (t_cy <= 0 || t_pl < t_cy))
+    //     col = 0x0000FF;        // plane
+    // mlx_pixel_put(mx->mlx_c, mx->mlx_w, x, y, col);
+// }
+
+
+
 void ft_pixl(int x, int y, t_mlx *mx, t_info *scene_info)
 {
     t_ray ray;
-    t_color *color;
+    t_color *color = NULL;
+    float t_sp, t_cy, t_pl;
+    int r, g, b;
+    int final_color = 0x000000; // default black
 
+    // send ray from camera through pixel
     ray = send_ray(x, y, *scene_info);
-    // color = sphereligth(scene_info->sp,scene_info->sp.center, t_vect *d, scene_info->light, scene_info->Ambient);
-    // color = sphereligth(scene_info->sp, &ray.origine, &ray.direct, scene_info->light, scene_info->Ambient);
 
-color = sphereligth(&scene_info->sp,
-                     &ray.origine,
-                     &ray.direct,
-                     &scene_info->light,
-                     &scene_info->Ambient);
+    // intersect with objects
+    t_sp = sphere(scene_info->sp, ray);
+    t_cy = check_cy_inters(&scene_info->cy, ray);
+    t_pl = plan(scene_info->pl, ray);
 
-    int mlx_color = ((int)(color->r * 255) << 16) | ((int)(color->g * 255) << 8)  | ((int)(color->b * 255));
+    // Sphere is closest
+    if (t_sp > 0 && (t_sp <= t_cy || t_cy <= 0) && (t_sp <= t_pl || t_pl <= 0))
+    {
+        scene_info->sp.rayt = ray;
+        color = sphereligth(scene_info->sp, scene_info->light, scene_info->Ambient);
+    }
+    // Cylinder is closest
+    else if (t_cy > 0 && (t_cy < t_sp || t_sp <= 0) && (t_cy <= t_pl || t_pl <= 0))
+    {
+        // color = cyl_light(&scene_info->cy, ray, scene_info->light, scene_info->Ambient);
+    }
+    // Plane is closest
+    else if (t_pl > 0 && (t_pl < t_sp || t_sp <= 0) && (t_pl < t_cy || t_cy <= 0))
+    {
+        // color = plane_light(scene_info->pl, ray, scene_info->light, scene_info->Ambient);
+    }
 
-    mlx_pixel_put(mx->mlx_c, mx->mlx_w, x, y, mlx_color);
+    if (color)
+    {
+        // convert 0..1 -> 0..255
+        // r = (int)(color->r * 255);
+        // g = (int)(color->g * 255);
+        // b = (int)(color->b * 255);
 
-    ray = send_ray( x,  y,  *scene_info);
-    if (ray.t > 0)
-        mlx_pixel_put(mx->mlx_c, mx->mlx_w, x, y, 0xFF0000);
-    else
-        mlx_pixel_put(mx->mlx_c, mx->mlx_w, x, y, 0x000000);
+        // if (r > 255) r = 255;
+        // if (g > 255) g = 255;
+        // if (b > 255) b = 255;
+
+        // final_color = valid_rgb(r, g, b);
+        final_color = 0x00FF00;
+        free(color);
+    }
+
+    mlx_pixel_put(mx->mlx_c, mx->mlx_w, x, y, final_color);
 }
+
 
 void	ft_put(t_mlx *mx, t_info *scene_info)
 {

@@ -9,7 +9,7 @@
 /*   Updated: 2026/01/06 21:18:19 by lasoubai         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
-#include "ma.h"
+#include "../miniRT.h"
 
 t_vect add_vect(t_vect v1,t_vect v2)
 {
@@ -74,7 +74,6 @@ t_vect cross(t_vect v, t_vect w)
 {
 	t_vect c;
 
-	
 	c.x = v.y * w.z - v.z * w.y;
 	c.y = v.z * w.x - v.x * w.z;
 	c.z = v.x * w.y - v.y * w.x;
