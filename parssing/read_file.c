@@ -16,6 +16,11 @@ int read_file(char *file,t_info **scene_info)
 {
     int fd;
     char *line;
+    int i_obj[3];
+
+    i_obj[0] = 0;
+    i_obj[1] = 0;
+    i_obj[2] = 0;
   
     if(check_file_name(file))
     {
@@ -25,19 +30,19 @@ int read_file(char *file,t_info **scene_info)
     fd = open(file,O_RDONLY);
     if (fd == -1)
     {
-        printf("failed open file\n");
-        return(1);
+        printf ("failed open file\n");
+        return (1);
     }
     line = get_next_line(fd);
     while (line)
     {
         if (line)
         {
-            if (pars(line, scene_info))
-        {
-            printf ("invalid file\n");
-                return(1);
-        }
+            if (pars(line, scene_info, i_obj))
+            {
+                printf ("invalid file\n");
+                    return (1);
+            }
         }
         free (line);
         line = get_next_line(fd);

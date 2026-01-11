@@ -2,42 +2,13 @@
 #include "../miniRT.h"
 // c : camera
 
-t_vect RayEquation(t_vect c, t_vect d, int t)
+t_vect RayEquation(t_vect origin, t_vect dir, float t)
 {
 	t_vect p;
 
-	// p = malloc(sizeof(t_vect));
-	// if (!p)
-	// 	return (NULL);
-	p = add_vect(c, scalar(d, t));
+	p = add_vect(origin, scalar(dir, t));
 	return (p);
 }
-
-// float sphere(t_sp s, t_ray c)
-// {
-// 	int t;
-// 	int delta;
-// 	int a;
-// 	int b;
-// 	int ce;
-
-// 	a = dot(c.direct, c.direct);
-// 	b = 2 * dot(sub_vect(c.origine, s.center), c.direct);
-// 	ce = dot(sub_vect(c.origine , s.center), sub_vect(c.origine, s.center)) - s.ray*s.ray;
-
-// 	delta = b*b - 4*a*ce;
-// 	if (delta >= 0)
-// 	{
-// 		t = (-b - sqrt(delta)) / 2*a;
-// 		if (t > (-b + sqrt(delta)) / 2*a)
-// 			t = (-b + sqrt(delta)) / 2*a;
-// 		return (t);
-// 	}
-// 	return (-1);
-// }
-
-
-
 
 float sphere(t_sp s, t_ray ray)//t_ray ray
 {
@@ -61,6 +32,7 @@ float sphere(t_sp s, t_ray ray)//t_ray ray
     }
     return (-1);
 }
+
 float plan(t_pl pl, t_ray ray)
 {
 	int t;

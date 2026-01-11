@@ -31,6 +31,22 @@
 #define H 800
 #define W 800
 
+typedef struct s_img{
+	void	*imgs;
+	void	*pixel;
+	int		bp;
+	int		line_len;
+	int		endian;
+} t_img;
+
+typedef struct s_mlx{
+    char	*name;
+	void	*mlx_c;
+	void	*mlx_w;
+    int		color;
+    t_img	img;
+}	t_mlx;
+
 typedef struct s_vect{
 	float x;
 	float y;
@@ -49,13 +65,6 @@ typedef struct s_color
     int g;
     int b;
 }t_color;
-
-// typedef struct s_plan{
-
-// 	t_vect poit;
-// 	t_vect norm;
-// 	t_color col;
-// } t_plan;
 
 typedef struct s_coord
 {
@@ -88,6 +97,7 @@ typedef struct s_camera
 typedef struct s_light
 {
     t_vect posit;
+    t_vect forward;
     float ratio;
     t_color color;
 }t_light;
@@ -100,7 +110,6 @@ typedef struct s_light
 typedef struct s_sp
 {
     t_vect center;
-    t_ray rayt;
     float ray;
     t_color color;
 }t_sp;
@@ -126,9 +135,12 @@ typedef struct s_info
     t_ambient  Ambient;
     t_camera camera;
     t_light light;
-    t_sp sp;
-    t_pl pl;
-    t_cy cy;
+    int nb_sp;
+    int nb_cy;
+    int nb_pl;
+    t_sp *sp;
+    t_pl *pl;
+    t_cy *cy;
 }t_info;
 
 // creat new header for object
@@ -139,11 +151,11 @@ typedef struct s_info
 int check_store_A(char **sp_line, t_info **scene_inf);
 int check_stor_c(char **sp_line, t_info **scene_inf);
 int check_store_l(char **sp_line, t_info **scene_inf);
-int pars(char *line , t_info **scene_inf);
+int pars(char *line , t_info **scene_inf, int *i_obj);
 int read_file(char *file,t_info **scene_info);
-int check_store_sp(char **sp_line, t_info **scene_inf);
-int check_store_pl(char **sp_line, t_info **scene_inf);
-int check_store_cy(char **sp_line, t_info **scene_inf);
+int check_store_sp(char **sp_line, t_info **scene_inf, int *i_obj);
+int check_store_pl(char **sp_line, t_info **scene_inf, int *i_obj);
+int check_store_cy(char **sp_line, t_info **scene_inf, int *i_obj);
 //  ------ parssing utils ------
 
 float ft_atof(char *str);
@@ -173,11 +185,18 @@ t_vect	cross(t_vect v, t_vect w);
 float	magnaitude(t_vect v);
 float	dot(t_vect v, t_vect w);
 
+void	ft_init(t_mlx *mx);
+void	ft_put(t_mlx *mx, t_info *scene_info);
+void	ft_evant(t_mlx *mx);
 
-t_vect RayEquation(t_vect c, t_vect d, int t);
+
+t_vect RayEquation(t_vect origin, t_vect dir, float t);
 float sphere(t_sp s, t_ray ray);
 float plan(t_pl pl, t_ray ray);
-t_color *sphereligth(t_sp s, t_light light, t_ambient ambl);
+
+
+int check_shadow(t_info *info, t_vect hit_point);
+t_color shdow(t_ray ray,int t_min,t_info *info, t_color object_color);
 
 
 

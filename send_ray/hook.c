@@ -1,0 +1,24 @@
+#include "../miniRT.h"
+
+
+static int	ft_close(t_mlx *mx)
+{
+    mlx_destroy_image(mx->mlx_c, mx->img.imgs);
+	mlx_destroy_window(mx->mlx_c, mx->mlx_w);
+	mlx_destroy_display(mx->mlx_c);
+	free(mx->mlx_c);
+	exit (0);
+}
+
+static int	ft_key(int key, t_mlx *mx, t_info *scene_info)
+{
+	if (key == 65307)
+		ft_close(mx);
+	return (0);
+}
+
+void	ft_evant(t_mlx *mx)
+{
+	mlx_key_hook(mx->mlx_w, ft_key, mx);
+	mlx_hook(mx->mlx_w, 17, 0, ft_close, mx);
+}
