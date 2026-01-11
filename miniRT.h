@@ -6,7 +6,7 @@
 /*   By: lasoubai <lasoubai@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/11 07:35:24 by lasoubai          #+#    #+#             */
-/*   Updated: 2026/01/06 21:21:11 by lasoubai         ###   ########.fr       */
+/*   Updated: 2026/01/11 11:22:14 by lasoubai         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -153,9 +153,9 @@ int check_stor_c(char **sp_line, t_info **scene_inf);
 int check_store_l(char **sp_line, t_info **scene_inf);
 int pars(char *line , t_info **scene_inf, int *i_obj);
 int read_file(char *file,t_info **scene_info);
-int check_store_sp(char **sp_line, t_info **scene_inf, int *i_obj);
-int check_store_pl(char **sp_line, t_info **scene_inf, int *i_obj);
-int check_store_cy(char **sp_line, t_info **scene_inf, int *i_obj);
+int check_store_sp(char **sp_line, t_info **scene_inf, int j);
+int check_store_pl(char **sp_line, t_info **scene_inf, int j);
+int check_store_cy(char **sp_line, t_info **scene_inf, int j);
 //  ------ parssing utils ------
 
 float ft_atof(char *str);

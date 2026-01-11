@@ -40,7 +40,7 @@ static void ft_pixl(int x, int y, t_mlx *mx, t_info *info)
     int i = 0;
     while (i < info->nb_sp)
     {
-         t_sp = sphere(info->sp[i], ray);
+        t_sp = sphere(info->sp[i], ray);
         if (t_sp > 0 && t_sp < t_min)
         { 
             t_min = t_sp;

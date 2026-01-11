@@ -6,7 +6,7 @@
 /*   By: lasoubai <lasoubai@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/09 17:13:56 by lasoubai          #+#    #+#             */
-/*   Updated: 2026/01/06 21:00:00 by lasoubai         ###   ########.fr       */
+/*   Updated: 2026/01/11 11:11:06 by lasoubai         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,12 +15,12 @@
 
 
 
-int check_store_sp(char **sp_line, t_info **scene_inf, int *i_obj)
+int check_store_sp(char **sp_line, t_info **scene_inf, int j)
 {
     char **sp_coord;
     char **sp_color;
     int i;
-    int j = i_obj[0];
+   
 
     if (check_nb_arg(sp_line, 4))
         return (1);
@@ -44,13 +44,13 @@ int check_store_sp(char **sp_line, t_info **scene_inf, int *i_obj)
         return (1); 
     return (0);
 }
-int check_store_pl(char **sp_line, t_info **scene_inf, int *i_obj)
+int check_store_pl(char **sp_line, t_info **scene_inf, int j)
 {
     char **sp_coord;
     char **sp_color;
     char **sp_nrml_v;
     int i;
-    int j = i_obj[1];
+  
 
    if (check_nb_arg(sp_line, 4))
         return (1);
@@ -87,13 +87,13 @@ int check_store_pl(char **sp_line, t_info **scene_inf, int *i_obj)
     store_pl_info(scene_inf,sp_coord,sp_nrml_v,sp_color);
     return (0);
 }
-int check_store_cy(char **sp_line, t_info **scene_inf, int *i_obj)
+int check_store_cy(char **sp_line, t_info **scene_inf, int j)
 {
     char **sp_coord;
     char **sp_color;
     char **sp_nrml_v;
     int i;
-    int j = i_obj[2];
+
 
     if (check_nb_arg(sp_line, 6))
         return (1);
