@@ -29,22 +29,24 @@ static int  valid_rgb(int  r , int  g,int b)
 static void ft_pixl(int x, int y, t_mlx *mx, t_info *info)
 {
     t_ray ray;
-    float t_sp, t_cy, t_pl, t_min;
-    t_color object_color;
+    float t_sp, t_cy, t_pl;
+    float t_min[3];
+    t_color object_color[3];
     int in_shadow;
 
+    float t;
     ray = send_ray(x, y, *info);
-    t_min = INFINITY;
+    t = INFINITY;
     mx->color = 0x000000;
 
     int i = 0;
     while (i < info->nb_sp)
     {
         t_sp = sphere(info->sp[i], ray);
-        if (t_sp > 0 && t_sp < t_min)
+        if (t_sp > 0 && t_sp < t)
         { 
-            t_min = t_sp;
-            object_color = info->sp[i].color; 
+            t_min[0] = t_sp;
+            object_color[0] = info->sp[i].color; 
         }
         i++;
     }
@@ -52,10 +54,10 @@ static void ft_pixl(int x, int y, t_mlx *mx, t_info *info)
     while (i < info->nb_cy)
     {
         t_cy = check_cy_inters(&info->cy[i], ray);
-        if (t_cy > 0 && t_cy < t_min) 
+        if (t_cy > 0 && t_cy < t) 
         { 
-            t_min = t_cy;
-            object_color = info->cy[i].color;
+            t_min[1] = t_cy;
+            object_color[1] = info->cy[i].color;
         }
         i++;
     }
@@ -63,18 +65,33 @@ static void ft_pixl(int x, int y, t_mlx *mx, t_info *info)
     while (i < info->nb_pl)
     {
         t_pl = plan(info->pl[i], ray);
-        if (t_pl > 0 && t_pl < t_min)
+        if (t_pl > 0 && t_pl < t)
         {
-            t_min = t_pl;
-            object_color = info->pl[i].color;
+            t_min[2] = t_pl;
+            object_color[2] = info->pl[i].color;
         }
         i++;
     }
 
-    if (t_min != INFINITY)
+    if (t_min[1] < t_min[0] && t_min[1] < t_min[2])
     {
-        object_color = shdow(ray,t_min, info, object_color);
-        mx->color = valid_rgb(object_color.r, object_color.g, object_color.b);
+          t_min[0] = t_min[1];
+          object_color[0] = object_color[1];
+    }
+      
+    else if (t_min[2] < t_min[0] && t_min[2] < t_min[1])
+    {
+        t_min[0] = t_min[2];
+        object_color[0] = object_color[2];
+
+    }
+       
+
+    if (t_min[0] != INFINITY)
+    {
+        
+        object_color[0] = shdow(ray,t_min[0], info, object_color[0]);
+        mx->color = valid_rgb(object_color[0].r, object_color[0].g, object_color[0].b);
     }
 
     pixel_put(&mx->img, x, y, mx->color);

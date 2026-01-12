@@ -6,7 +6,7 @@
 /*   By: lasoubai <lasoubai@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/17 11:06:04 by lasoubai          #+#    #+#             */
-/*   Updated: 2026/01/06 21:25:03 by lasoubai         ###   ########.fr       */
+/*   Updated: 2026/01/12 10:44:03 by lasoubai         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -27,20 +27,20 @@ t_vect  find_pxel_in_view_port(float x, float y, t_info info)
     // make 0 the center [0,1] -> [-1,1]
     t_vect Pixel_to_3d;
     float ratio;
-    float S;
+    float half_h;
     
-    S = (float)tan((float)((info.camera.Fov / 2 )* (PI / 180 )));//{Radians} = {Degrees} * (pi} / {180} 
+    half_h = tanf((info.camera.Fov / 2 )* (PI / 180 ));//{Radians} = {Degrees} * (pi} / {180} 
     ratio = (float)W /(float) H;//halima
-    x = (x + 0.5) / W;//persentage of x from the width
-    y = (y + 0.5) / H;// same """"""""""""
+    x = (x + 0.5) / (float)W;//persentage of x from the width
+    y = (y + 0.5) /(float) H;// same """"""""""""
     
     //[a,b] = [0,1] ==> [c,d] = [-1,1] for x ; ==>[c,d] = [1,-1] for y; f(x) = c + (x-a) * (d - c / b - a)
     Pixel_to_3d.x = x * 2 - 1;
     Pixel_to_3d.y = 1 + y * (-2);
     // Pixel_to_3d.z = 1;//halima
 
-    Pixel_to_3d.x *= ratio * S;
-    Pixel_to_3d.y *= S;
+    Pixel_to_3d.x *= ratio * half_h;// ratio*half_h = wisth of port of view
+    Pixel_to_3d.y *= half_h;// s is the hight of port ofview
     return(Pixel_to_3d);
 }
 
@@ -74,7 +74,6 @@ t_ray send_ray(float x, float y, t_info info)
     t_ray ray;
     t_vect px_pos;
     t_coord camera_coord;
-    float t;
     
     px_pos = find_pxel_in_view_port(x,y,info);// return vect to the position in port of view => implemment
     camera_coord = find_camera_coord(info.camera);
@@ -96,13 +95,6 @@ t_ray send_ray(float x, float y, t_info info)
     // t = check_cy_inters(&info.cy,ray); // revise the cilindre eq and the implement ==>  re implement to unsur my understanding
 //    printf("t ====%f\n",t);
    
-   
-    if (t > 0)
-    {
-        ray.t = t;
-        return(ray);
-    }
-    ray.t = 0;
     return(ray);
 }
 
