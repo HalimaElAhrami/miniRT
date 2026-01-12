@@ -6,7 +6,7 @@
 /*   By: lasoubai <lasoubai@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/11 07:34:48 by lasoubai          #+#    #+#             */
-/*   Updated: 2026/01/11 11:19:51 by lasoubai         ###   ########.fr       */
+/*   Updated: 2026/01/12 18:36:41 by lasoubai         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -34,7 +34,8 @@ int main (int ac, char **av)
     info = init_info();
     if (!info)
         return (1);
-    read_file(av[1],&info);
+    read_file(av[1],&info);//check return
+     
     mx = malloc(sizeof(t_mlx));
     if (!mx)
         return (1);

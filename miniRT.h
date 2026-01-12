@@ -6,7 +6,7 @@
 /*   By: lasoubai <lasoubai@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/11 07:35:24 by lasoubai          #+#    #+#             */
-/*   Updated: 2026/01/11 11:22:14 by lasoubai         ###   ########.fr       */
+/*   Updated: 2026/01/12 18:02:56 by lasoubai         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -160,15 +160,15 @@ int check_store_cy(char **sp_line, t_info **scene_inf, int j);
 
 float ft_atof(char *str);
 int check_file_name(char *str);
-void store_info_sp(t_info **scene_inf,char **sp_coord,char **sp_color);
+void store_info_sp(t_info **scene_inf,char **sp_coord,char **sp_color,int j);
 void store_light_info(char **sp_light_p, char **sp_color, t_info **scene_inf);
 void store_camera_info(t_info **scene_inf, char **sp_coord, char **sp_n_v);
 int check_num(char *str);
 int check_nb_arg(char **line, int m);
 int  check_color(float r, float g, float b);
 int check_coord(float x, float y, float z);
-void   store_cy_info(t_info **scene_inf,char** sp_coord,char **sp_nrml_v,char **sp_color);
-void  store_pl_info(t_info **scene_inf,char **sp_coord,char **sp_nrml_v,char **sp_color);
+void   store_cy_info(t_info **scene_inf,char** sp_coord,char **sp_nrml_v,char **sp_color,int j);
+void  store_pl_info(t_info **scene_inf,char **sp_coord,char **sp_nrml_v,char **sp_color,int j);
 
 
 // ============== send ray =========

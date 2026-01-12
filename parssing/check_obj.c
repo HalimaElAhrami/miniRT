@@ -6,7 +6,7 @@
 /*   By: lasoubai <lasoubai@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/09 17:13:56 by lasoubai          #+#    #+#             */
-/*   Updated: 2026/01/11 11:11:06 by lasoubai         ###   ########.fr       */
+/*   Updated: 2026/01/12 18:24:02 by lasoubai         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -24,6 +24,7 @@ int check_store_sp(char **sp_line, t_info **scene_inf, int j)
 
     if (check_nb_arg(sp_line, 4))
         return (1);
+
     sp_coord = ft_split(sp_line[1], ',');
     sp_color = ft_split(sp_line[3], ',');
     if (!sp_coord || !sp_color)
@@ -39,7 +40,8 @@ int check_store_sp(char **sp_line, t_info **scene_inf, int j)
     if (i != 3)
         return (1);
     (*scene_inf)->sp[j].ray = ft_atof(sp_line[2]) / 2;
-    store_info_sp(scene_inf,sp_coord,sp_color);
+    store_info_sp(scene_inf,sp_coord,sp_color,j);
+    
     if (check_color((*scene_inf)->sp[j].color.r, (*scene_inf)->sp[j].color.g, (*scene_inf)->sp[j].color.b))
         return (1); 
     return (0);
@@ -84,7 +86,7 @@ int check_store_pl(char **sp_line, t_info **scene_inf, int j)
     // (*scene_inf)->pl.color.r = ft_atof(sp_color[0]);
     // (*scene_inf)->pl.color.g = ft_atof(sp_color[1]);
     // (*scene_inf)->pl.color.b = ft_atof(sp_color[2]);
-    store_pl_info(scene_inf,sp_coord,sp_nrml_v,sp_color);
+    store_pl_info(scene_inf,sp_coord,sp_nrml_v,sp_color,j);
     return (0);
 }
 int check_store_cy(char **sp_line, t_info **scene_inf, int j)
@@ -132,7 +134,7 @@ int check_store_cy(char **sp_line, t_info **scene_inf, int j)
     // (*scene_inf)->cy.color.r = ft_atof(sp_color[0]);
     // (*scene_inf)->cy.color.g = ft_atof(sp_color[1]);
     // (*scene_inf)->cy.color.b = ft_atof(sp_color[2]);
-    store_cy_info(scene_inf,sp_coord,sp_nrml_v,sp_color);
+    store_cy_info(scene_inf,sp_coord,sp_nrml_v,sp_color,j);
     
     return (0);
 }

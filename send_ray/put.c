@@ -33,8 +33,13 @@ static void ft_pixl(int x, int y, t_mlx *mx, t_info *info)
     float t_min[3];
     t_color object_color[3];
     int in_shadow;
-
     float t;
+    t_min[0]= 0;
+    t_min[1]= 0;
+    t_min[2]= 0;
+    
+
+
     ray = send_ray(x, y, *info);
     t = INFINITY;
     mx->color = 0x000000;
@@ -92,9 +97,13 @@ static void ft_pixl(int x, int y, t_mlx *mx, t_info *info)
         
         object_color[0] = shdow(ray,t_min[0], info, object_color[0]);
         mx->color = valid_rgb(object_color[0].r, object_color[0].g, object_color[0].b);
+        
     }
-
+ 
     pixel_put(&mx->img, x, y, mx->color);
+   
+
+
 }
 
 

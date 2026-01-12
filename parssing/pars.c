@@ -6,7 +6,7 @@
 /*   By: lasoubai <lasoubai@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/30 07:57:51 by lasoubai          #+#    #+#             */
-/*   Updated: 2026/01/06 10:28:20 by lasoubai         ###   ########.fr       */
+/*   Updated: 2026/01/12 18:19:07 by lasoubai         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -55,28 +55,29 @@ int pars(char *line , t_info **scene_inf, int *i_obj)
     sp_line = ft_split(line, ' ');
     if (!sp_line)
         return (1);
-    // i = 0;
-    // while (sp_line[i])
-    //     {
-    //         printf("%s,,,\n",sp_line[i]);
-    //         i++;
-    //     }
+    i = 0;
+    while (sp_line[i])
+        {
+            printf("%s\n",sp_line[i]);
+            i++;
+        }
     nb_pars(line, scene_inf);
     (*scene_inf)->sp = malloc(sizeof(t_sp) * (*scene_inf)->nb_sp);
     (*scene_inf)->cy = malloc(sizeof(t_cy) * (*scene_inf)->nb_cy);
-    (*scene_inf)->pl = malloc(sizeof(t_pl) * (*scene_inf)->nb_pl);
+    (*scene_inf)->pl = malloc(sizeof(t_pl) * (*scene_inf)->nb_pl);//protect malloc
     i = 0;
     if (sp_line[i][0] == 'A' )
     { 
         if (check_store_A(sp_line, scene_inf))
             return (1);
     }
-    else if (sp_line[i][0] == 'C' )
+   
+     else if (sp_line[i][0] == 'C' )
     {
         if (check_stor_c(sp_line,scene_inf))
             return (1);
     }
-    else if (sp_line[i][0] == 'L')
+     else if (sp_line[i][0] == 'L')
     {
          if (check_store_l(sp_line,scene_inf))
             return (1);
@@ -94,7 +95,7 @@ int pars(char *line , t_info **scene_inf, int *i_obj)
         i_obj[1]++;
     }
     else if (sp_line[i][0] == 'c' && sp_line[i][1] == 'y' )
-    { printf("hello============\n"); 
+    {
         if (check_store_cy(sp_line,scene_inf, i_obj[2]))
             return (1);
         i_obj[2]++;

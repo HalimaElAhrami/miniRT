@@ -6,7 +6,7 @@
 /*   By: lasoubai <lasoubai@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/29 20:34:16 by lasoubai          #+#    #+#             */
-/*   Updated: 2026/01/06 21:01:55 by lasoubai         ###   ########.fr       */
+/*   Updated: 2026/01/12 18:25:27 by lasoubai         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -88,14 +88,14 @@ int check_file_name(char *str)
 	return (0);
 	
 }
-void store_info_sp(t_info **scene_inf,char **sp_coord,char **sp_color)
+void store_info_sp(t_info **scene_inf,char **sp_coord,char **sp_color, int j)
 {
-	(*scene_inf)->sp->center.x = ft_atof(sp_coord[0]);
-    (*scene_inf)->sp->center.y = ft_atof(sp_coord[1]);
-    (*scene_inf)->sp->center.z = ft_atof(sp_coord[2]);
-    (*scene_inf)->sp->color.r = ft_atof(sp_color[0]);
-    (*scene_inf)->sp->color.g = ft_atof(sp_color[1]);
-    (*scene_inf)->sp->color.b = ft_atof(sp_color[2]);
+	(*scene_inf)->sp[j].center.x = ft_atof(sp_coord[0]);
+    (*scene_inf)->sp[j].center.y = ft_atof(sp_coord[1]);
+    (*scene_inf)->sp[j].center.z = ft_atof(sp_coord[2]);
+    (*scene_inf)->sp[j].color.r = ft_atof(sp_color[0]);
+    (*scene_inf)->sp[j].color.g = ft_atof(sp_color[1]);
+    (*scene_inf)->sp[j].color.b = ft_atof(sp_color[2]);
 }
 void store_light_info(char **sp_light_p, char **sp_color, t_info **scene_inf)
 {
@@ -117,43 +117,43 @@ void store_camera_info(t_info **scene_inf, char **sp_coord, char **sp_n_v)
     (*scene_inf)->camera.forward.y = ft_atof(sp_n_v[1]);
     (*scene_inf)->camera.forward.z = ft_atof(sp_n_v[2]);
 }
-void  store_pl_info(t_info **scene_inf,char **sp_coord,char **sp_nrml_v,char **sp_color)
+void  store_pl_info(t_info **scene_inf,char **sp_coord,char **sp_nrml_v,char **sp_color,int j)
 {
-	(*scene_inf)->pl->posit.x = ft_atof(sp_coord[0]);
-    (*scene_inf)->pl->posit.y = ft_atof(sp_coord[1]);
-    (*scene_inf)->pl->posit.z = ft_atof(sp_coord[2]);
-    (*scene_inf)->pl->normal_v.x = ft_atof(sp_nrml_v[0]);
-    (*scene_inf)->pl->normal_v.y = ft_atof(sp_nrml_v[1]);
-    (*scene_inf)->pl->normal_v.z = ft_atof(sp_nrml_v[2]);
-    (*scene_inf)->pl->color.r = ft_atof(sp_color[0]);
-    (*scene_inf)->pl->color.g = ft_atof(sp_color[1]);
-    (*scene_inf)->pl->color.b = ft_atof(sp_color[2]);
+	(*scene_inf)->pl[j].posit.x = ft_atof(sp_coord[0]);
+    (*scene_inf)->pl[j].posit.y = ft_atof(sp_coord[1]);
+    (*scene_inf)->pl[j].posit.z = ft_atof(sp_coord[2]);
+    (*scene_inf)->pl[j].normal_v.x = ft_atof(sp_nrml_v[0]);
+    (*scene_inf)->pl[j].normal_v.y = ft_atof(sp_nrml_v[1]);
+    (*scene_inf)->pl[j].normal_v.z = ft_atof(sp_nrml_v[2]);
+    (*scene_inf)->pl[j].color.r = ft_atof(sp_color[0]);
+    (*scene_inf)->pl[j].color.g = ft_atof(sp_color[1]);
+    (*scene_inf)->pl[j].color.b = ft_atof(sp_color[2]);
 }
 
-void    store_cy_info(t_info **scene_inf,char **sp_coord,char **sp_nrml_v,char **sp_color)
+void    store_cy_info(t_info **scene_inf,char **sp_coord,char **sp_nrml_v,char **sp_color,int  j)
 {
-	(*scene_inf)->cy->center.x = ft_atof(sp_coord[0]);
-    (*scene_inf)->cy->center.y = ft_atof(sp_coord[1]);
-    (*scene_inf)->cy->center.z = ft_atof(sp_coord[2]);
-    (*scene_inf)->cy->axis_v.x = ft_atof(sp_nrml_v[0]);
-    (*scene_inf)->cy->axis_v.y = ft_atof(sp_nrml_v[1]);
-    (*scene_inf)->cy->axis_v.z = ft_atof(sp_nrml_v[2]);
-    (*scene_inf)->cy->color.r = ft_atof(sp_color[0]);
-    (*scene_inf)->cy->color.g = ft_atof(sp_color[1]);
-    (*scene_inf)->cy->color.b = ft_atof(sp_color[2]);
+	(*scene_inf)->cy[j].center.x = ft_atof(sp_coord[0]);
+    (*scene_inf)->cy[j].center.y = ft_atof(sp_coord[1]);
+    (*scene_inf)->cy[j].center.z = ft_atof(sp_coord[2]);
+    (*scene_inf)->cy[j].axis_v.x = ft_atof(sp_nrml_v[0]);
+    (*scene_inf)->cy[j].axis_v.y = ft_atof(sp_nrml_v[1]);
+    (*scene_inf)->cy[j].axis_v.z = ft_atof(sp_nrml_v[2]);
+    (*scene_inf)->cy[j].color.r = ft_atof(sp_color[0]);
+    (*scene_inf)->cy[j].color.g = ft_atof(sp_color[1]);
+    (*scene_inf)->cy[j].color.b = ft_atof(sp_color[2]);
 }
 
 int check_num(char *str)
 {
-	int i;
+	int i;//check the implementation
 	
 	i = 0;
 	while (str[i])
 	{
-		if ((str[i] == '.' && str[i + 1] == '.')
-		|| (i > 0 && !ft_isdigit(str[i])) && str[i] != '\n' && (!str[i + 1] || str[i + 1] == '.'))
-			return (1);
-		else if (ft_isdigit(str[i]) || str[i] == '.' || str[i] == '\n' 
+		// if ((str[i] == '.' && str[i + 1] == '.')
+		// || (i > 0 && !ft_isdigit(str[i])) && str[i] != '\n') //&& (!str[i + 1] || str[i + 1] == '.')
+		// 	return (1);
+		 if (ft_isdigit(str[i]) || str[i] == '.' || str[i] == '\n' 
 		|| str[0] == '-')
 			i++;
 		else 
