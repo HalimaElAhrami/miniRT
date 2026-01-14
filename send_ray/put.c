@@ -76,9 +76,9 @@ static void ft_pixl(int x, int y, t_mlx *mx, t_info *info)
             object_color = pl->color;
             // col = 0xFF0000;
         }
-       pl = pl->next;
-    }
-    if (t_min!= INFINITY && t_min > 0)
+               pl = pl->next;
+    } 
+    if (t_min!= INFINITY && t_min > 0.001)
     {
         object_color = shdow(ray,t_min ,info, object_color);
     

@@ -6,7 +6,7 @@
 /*   By: lasoubai <lasoubai@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/11 07:35:24 by lasoubai          #+#    #+#             */
-/*   Updated: 2026/01/14 10:56:04 by lasoubai         ###   ########.fr       */
+/*   Updated: 2026/01/14 11:22:57 by lasoubai         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -27,9 +27,9 @@
 #include <stdlib.h>
 #include<math.h>
 
-#define PI 3.14
-#define H 800
-#define W 800
+// #define PI 3.14
+#define H 1000
+#define W 1000
 
 typedef struct s_img{
 	void	*imgs;

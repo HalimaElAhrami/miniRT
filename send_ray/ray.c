@@ -29,7 +29,7 @@ float sphere(t_sp s, t_ray ray)//t_ray ray
         t = (-b - sqrtf(delta)) / (2*a);
         if (t > ((-b + sqrtf(delta)) / (2*a))|| t < 0)
             t = (-b + sqrtf(delta)) / (2*a);
-        if (t < 0)
+        if ( t < 0.001)
             return (-1);
         return (t);
     }
@@ -38,12 +38,13 @@ float sphere(t_sp s, t_ray ray)//t_ray ray
 
 float plan(t_pl pl, t_ray ray)
 {
-	int t;
+	float t;
     t = 0;
-	if (dot(ray.direct, pl.normal_v) == 0)
+    pl.normal_v = normalization(pl.normal_v);
+	if (dot(ray.direct, pl.normal_v) == 0.001)
 		return (-1);
 	t = dot(sub_vect(pl.posit, ray.origine), pl.normal_v) / dot(ray.direct, pl.normal_v);
-	if (t < 0)
+	if (t < 0.001)
 		return (-1);
 	return (t);
 }
