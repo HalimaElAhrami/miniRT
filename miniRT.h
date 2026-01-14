@@ -6,7 +6,7 @@
 /*   By: lasoubai <lasoubai@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/11 07:35:24 by lasoubai          #+#    #+#             */
-/*   Updated: 2026/01/12 18:02:56 by lasoubai         ###   ########.fr       */
+/*   Updated: 2026/01/13 21:50:01 by lasoubai         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -111,7 +111,9 @@ typedef struct s_sp
 {
     t_vect center;
     float ray;
+    float t;
     t_color color;
+    struct s_sp *next;
 }t_sp;
 
 typedef struct s_pl
@@ -119,6 +121,8 @@ typedef struct s_pl
     t_vect posit;
     t_vect normal_v;
     t_color color;
+    float t;
+    struct s_pl *next; 
 }t_pl;
 
 typedef struct s_cy
@@ -127,7 +131,9 @@ typedef struct s_cy
     t_vect axis_v;
     t_color color;
     float ray;// d/ 2
+    float t;
     float height;
+    struct s_cy *next;
 }t_cy;
 
 typedef struct s_info
@@ -153,22 +159,22 @@ int check_stor_c(char **sp_line, t_info **scene_inf);
 int check_store_l(char **sp_line, t_info **scene_inf);
 int pars(char *line , t_info **scene_inf, int *i_obj);
 int read_file(char *file,t_info **scene_info);
-int check_store_sp(char **sp_line, t_info **scene_inf, int j);
-int check_store_pl(char **sp_line, t_info **scene_inf, int j);
-int check_store_cy(char **sp_line, t_info **scene_inf, int j);
+int check_store_sp(char **sp_line, t_info **scene_inf);
+int check_store_pl(char **sp_line, t_info **scene_inf);
+int check_store_cy(char **sp_line, t_info **scene_inf);
 //  ------ parssing utils ------
 
 float ft_atof(char *str);
 int check_file_name(char *str);
-void store_info_sp(t_info **scene_inf,char **sp_coord,char **sp_color,int j);
+void store_info_sp(t_sp *sp,char **sp_coord,char **sp_color);
 void store_light_info(char **sp_light_p, char **sp_color, t_info **scene_inf);
 void store_camera_info(t_info **scene_inf, char **sp_coord, char **sp_n_v);
 int check_num(char *str);
 int check_nb_arg(char **line, int m);
 int  check_color(float r, float g, float b);
 int check_coord(float x, float y, float z);
-void   store_cy_info(t_info **scene_inf,char** sp_coord,char **sp_nrml_v,char **sp_color,int j);
-void  store_pl_info(t_info **scene_inf,char **sp_coord,char **sp_nrml_v,char **sp_color,int j);
+void   store_cy_info(t_cy *cy,char** sp_coord,char **sp_nrml_v,char **sp_color);
+void  store_pl_info(t_pl *pl,char **sp_coord,char **sp_nrml_v,char **sp_color);
 
 
 // ============== send ray =========
@@ -198,6 +204,12 @@ float plan(t_pl pl, t_ray ray);
 int check_shadow(t_info *info, t_vect hit_point);
 t_color shdow(t_ray ray,int t_min,t_info *info, t_color object_color);
 
+//=========================== add to parssing
+
+t_sp *new_sp_node(t_sp sp_);
+t_pl *new_pl_node(t_pl pl);
+t_cy *new_cy_node(t_cy cy);
+t_sp *add_back(t_sp *sp_new,t_sp* sp);
 
 
 #endif

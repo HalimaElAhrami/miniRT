@@ -6,7 +6,7 @@
 /*   By: lasoubai <lasoubai@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/15 21:58:28 by lasoubai          #+#    #+#             */
-/*   Updated: 2026/01/06 21:18:39 by lasoubai         ###   ########.fr       */
+/*   Updated: 2026/01/13 16:05:54 by lasoubai         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -103,11 +103,7 @@ float	check_cy_inters(t_cy *cy, t_ray ray)
 		t = t2;
 	if (t <= 0)
 		return (-1);
-	h = dot(
-		sub_vect(
-			add_vect(ray.origine, scalar(ray.direct, t)),
-			cy->center),
-		cy->axis_v);
+	h = dot(sub_vect(add_vect(ray.origine, scalar(ray.direct, t)),cy->center),cy->axis_v);
 	if (h < 0 || h > cy->height)
     return (-1);
 	return (t);

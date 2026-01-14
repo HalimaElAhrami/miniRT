@@ -29,99 +29,83 @@ static int  valid_rgb(int  r , int  g,int b)
 static void ft_pixl(int x, int y, t_mlx *mx, t_info *info)
 {
     t_ray ray;
-    float t_sp, t_cy, t_pl;
-    float t_min[3];
-    t_color object_color[3];
+    float t_min;
+    t_color object_color;
     int in_shadow;
-    float t;
-    t_min[0]= 0;
-    t_min[1]= 0;
-    t_min[2]= 0;
+    int col;
     
-
-
     ray = send_ray(x, y, *info);
-    t = INFINITY;
+    t_min = INFINITY;
     mx->color = 0x000000;
 
-    int i = 0;
-    while (i < info->nb_sp)
+        t_sp* sp = info->sp;
+    while (sp)
     {
-        t_sp = sphere(info->sp[i], ray);
-        if (t_sp > 0 && t_sp < t)
+        sp->t = sphere(*sp, ray);
+        // printf("sp inters= %f\n",sp->t);
+        if (sp->t > 0.001 && sp->t < t_min)
         { 
-            t_min[0] = t_sp;
-            object_color[0] = info->sp[i].color; 
+            t_min = sp->t ;
+            object_color = sp->color;
+            // col = 0xFF00FF;
+
         }
-        i++;
+        sp = sp->next;
     }
-    i = 0;
-    while (i < info->nb_cy)
-    {
-        t_cy = check_cy_inters(&info->cy[i], ray);
-        if (t_cy > 0 && t_cy < t) 
+    t_cy *cy = info->cy;
+    while (cy)
+    {// check eq for cylinder equation
+        cy->t = check_cy_inters(cy, ray);
+        // printf("cy inters= %f\n",cy->t);
+        if (cy->t  > 0.001 && cy->t  < t_min) 
         { 
-            t_min[1] = t_cy;
-            object_color[1] = info->cy[i].color;
+            t_min = cy->t ;
+            object_color = cy->color;
+            // col = 0xFFFFFF;
         }
-        i++;
+      cy = cy->next;
     }
-    i = 0;
-    while (i < info->nb_pl)
+  t_pl *pl= info->pl;
+    while (pl)
     {
-        t_pl = plan(info->pl[i], ray);
-        if (t_pl > 0 && t_pl < t)
+       pl->t = plan(*pl ,ray);
+    //    printf("pl inters= %f\n",pl->t);
+        if (pl->t > 0.001 && pl->t < t_min)
         {
-            t_min[2] = t_pl;
-            object_color[2] = info->pl[i].color;
+            t_min = pl->t;
+            object_color = pl->color;
+            // col = 0xFF0000;
         }
-        i++;
+       pl = pl->next;
     }
-
-    if (t_min[1] < t_min[0] && t_min[1] < t_min[2])
+    if (t_min!= INFINITY && t_min > 0)
     {
-          t_min[0] = t_min[1];
-          object_color[0] = object_color[1];
-    }
-      
-    else if (t_min[2] < t_min[0] && t_min[2] < t_min[1])
-    {
-        t_min[0] = t_min[2];
-        object_color[0] = object_color[2];
-
-    }
-       
-
-    if (t_min[0] != INFINITY)
-    {
+        object_color = shdow(ray,t_min ,info, object_color);
         
-        object_color[0] = shdow(ray,t_min[0], info, object_color[0]);
-        mx->color = valid_rgb(object_color[0].r, object_color[0].g, object_color[0].b);
-        
+
+        mx->color = valid_rgb(object_color.r, object_color.g, object_color.b);
+        // mx->color = col;
     }
- 
-    pixel_put(&mx->img, x, y, mx->color);
-   
-
-
+    pixel_put(&mx->img, x, y,mx->color);
 }
-
 
 void	ft_put(t_mlx *mx, t_info *scene_info)
 {
 	int	x;
 	int	y;
 
-	y = 0;
-	while (y < H)
+	x = 0;
+	while (x < W)
 	{
-		x = 0;
-		while (x < W)
+		y = 0;
+		while (y < H)
 		{
 			ft_pixl(x, y, mx, scene_info);
-			x++;
+               
+			y++;
 		}
-		y++;
+		x++;
 	}
 	mlx_put_image_to_window(mx->mlx_c, mx->mlx_w, mx->img.imgs, 0, 0);
 }
+//   mlx_pixel_put(mx->mlx_c,mx->mlx_w,x,y,0xFF0000);

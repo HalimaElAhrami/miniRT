@@ -6,7 +6,7 @@
 /*   By: lasoubai <lasoubai@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/17 11:06:04 by lasoubai          #+#    #+#             */
-/*   Updated: 2026/01/12 10:44:03 by lasoubai         ###   ########.fr       */
+/*   Updated: 2026/01/14 00:57:26 by lasoubai         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -29,15 +29,15 @@ t_vect  find_pxel_in_view_port(float x, float y, t_info info)
     float ratio;
     float half_h;
     
-    half_h = tanf((info.camera.Fov / 2 )* (PI / 180 ));//{Radians} = {Degrees} * (pi} / {180} 
+    half_h = tanf((info.camera.Fov / 2 )* (M_PI / 180.0 ));//{Radians} = {Degrees} * (pi} / {180} 
     ratio = (float)W /(float) H;//halima
     x = (x + 0.5) / (float)W;//persentage of x from the width
     y = (y + 0.5) /(float) H;// same """"""""""""
     
     //[a,b] = [0,1] ==> [c,d] = [-1,1] for x ; ==>[c,d] = [1,-1] for y; f(x) = c + (x-a) * (d - c / b - a)
-    Pixel_to_3d.x = x * 2 - 1;
-    Pixel_to_3d.y = 1 + y * (-2);
-    // Pixel_to_3d.z = 1;//halima
+    Pixel_to_3d.x = (x * 2 )- 1;
+    Pixel_to_3d.y = 1 -(y * 2);
+    Pixel_to_3d.z = 1;//halima
 
     Pixel_to_3d.x *= ratio * half_h;// ratio*half_h = wisth of port of view
     Pixel_to_3d.y *= half_h;// s is the hight of port ofview
@@ -78,7 +78,7 @@ t_ray send_ray(float x, float y, t_info info)
     px_pos = find_pxel_in_view_port(x,y,info);// return vect to the position in port of view => implemment
     camera_coord = find_camera_coord(info.camera);
 
-    ray.direct = add_vect(add_vect(scalar(camera_coord.right, px_pos.x),scalar(camera_coord.up, px_pos.y)),camera_coord.forward);
+    ray.direct = add_vect(add_vect(scalar(camera_coord.right, px_pos.x),scalar(camera_coord.up, px_pos.y)),scalar(camera_coord.forward,px_pos.z));
 
     // //Ray_Dir = (Right * Px) + (Up * Py) + Forward
     // ray.direct = add_vect(scalar(camera_coord.right, px_pos.x),scalar(camera_coord.up, px_pos.y)); //check ray direction if it the right implem 

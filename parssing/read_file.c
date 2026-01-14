@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   read_file.c                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: lasoubai <lasoubai@student.1337.ma>        #+#  +:+       +#+        */
+/*   By: lasoubai <lasoubai@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025-10-30 14:50:15 by lasoubai          #+#    #+#             */
-/*   Updated: 2025-10-30 14:50:15 by lasoubai         ###   ########.fr       */
+/*   Created: 2025/10/30 14:50:15 by lasoubai          #+#    #+#             */
+/*   Updated: 2026/01/13 21:26:13 by lasoubai         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,10 +18,14 @@ int read_file(char *file,t_info **scene_info)
     char *line;
     int i_obj[3];
 
-    i_obj[0] = 0;
-    i_obj[1] = 0;
-    i_obj[2] = 0;
+    // i_obj[0] = 0;
+    // i_obj[1] = 0;
+    // i_obj[2] = 0;
   
+    (*scene_info)->sp = NULL;
+    (*scene_info)->pl = NULL;
+    (*scene_info)->cy = NULL;
+    
     if(check_file_name(file))
     {
          printf ("invalid name of file\n");
@@ -38,6 +42,7 @@ int read_file(char *file,t_info **scene_info)
     {
         if (line)
         {
+          
             if (pars(line, scene_info, i_obj))
             {
                 printf ("invalid file\n");
@@ -49,3 +54,4 @@ int read_file(char *file,t_info **scene_info)
     }
    return (0);
 }
+

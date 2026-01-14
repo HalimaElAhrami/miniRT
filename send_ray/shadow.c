@@ -60,5 +60,5 @@ t_color shdow(t_ray ray, int t_min, t_info *info, t_color object_color)
     object_color.g = object_color.g * light_intensity + info->Ambient.color.g * info->Ambient.ratio;
     object_color.b = object_color.b * light_intensity + info->Ambient.color.b * info->Ambient.ratio;
 
-    return object_color;
+    return (object_color);
 }
