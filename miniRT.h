@@ -91,6 +91,8 @@ typedef struct s_camera
 {
     t_vect posit;
     t_vect forward;
+    int h;
+    int w;
     float  Fov;
 }t_camera;
 
@@ -179,7 +181,7 @@ void  store_pl_info(t_pl *pl,char **sp_coord,char **sp_nrml_v,char **sp_color);
 
 // ============== send ray =========
 
-t_ray send_ray(float x, float y, t_info info);
+t_ray send_ray(float x, float y, t_info *info);
 float  check_cy_inters(t_cy *cy,t_ray ray );
 // ------------------------------------------------------------------------------------------------------------------
 

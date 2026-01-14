@@ -34,11 +34,11 @@ static void ft_pixl(int x, int y, t_mlx *mx, t_info *info)
     int in_shadow;
     int col;
     
-    ray = send_ray(x, y, *info);
+    ray = send_ray(x, y, info);
     t_min = INFINITY;
     mx->color = 0x000000;
 
-        t_sp* sp = info->sp;
+    t_sp* sp = info->sp;
     while (sp)
     {
         sp->t = sphere(*sp, ray);
@@ -81,27 +81,27 @@ static void ft_pixl(int x, int y, t_mlx *mx, t_info *info)
     if (t_min!= INFINITY && t_min > 0)
     {
         object_color = shdow(ray,t_min ,info, object_color);
-        
-
+    
         mx->color = valid_rgb(object_color.r, object_color.g, object_color.b);
         // mx->color = col;
     }
     pixel_put(&mx->img, x, y,mx->color);
 }
 
-void	ft_put(t_mlx *mx, t_info *scene_info)
+void	ft_put(t_mlx *mx, t_info *info)
 {
 	int	x;
 	int	y;
 
+    // int W_image = info->camera.w;
+    // int H_image = info->camera.h;
 	x = 0;
 	while (x < W)
 	{
 		y = 0;
 		while (y < H)
 		{
-			ft_pixl(x, y, mx, scene_info);
-               
+			ft_pixl(x, y, mx, info);
 			y++;
 		}
 		x++;

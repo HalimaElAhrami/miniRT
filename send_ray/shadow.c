@@ -38,7 +38,6 @@ int check_shadow(t_info *info, t_vect hit_point)
             return 1;
         i++;
     }
-
     return 0;
 }
 
@@ -54,7 +53,7 @@ t_color shdow(t_ray ray, int t_min, t_info *info, t_color object_color)
     // call check_shadow with info and light position
     in_shadow = check_shadow(info, hit_point);
 
-    float light_intensity = in_shadow ? 0.2 : info->light.ratio;
+    float light_intensity = in_shadow ? 0.1 : info->light.ratio;
 
     object_color.r = object_color.r * light_intensity + info->Ambient.color.r * info->Ambient.ratio;
     object_color.g = object_color.g * light_intensity + info->Ambient.color.g * info->Ambient.ratio;
