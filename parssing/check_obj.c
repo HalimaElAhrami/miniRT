@@ -146,9 +146,7 @@ int check_store_cy(char **sp_line, t_info **scene_inf)
         (*scene_inf)->cy = tmp;
     }
     else
-    {
         (*scene_inf)->cy = new_cy_node(cy);
-    }
     
     return (0);
 }

@@ -80,7 +80,6 @@ t_ray send_ray(float x, float y, t_info *info)
     t_ray ray;
     t_vect px_pos;
     t_coord camera_coord;
-    printf("hekndv\n");
     px_pos = find_pxel_in_view_port(x,y,info);// return vect to the position in port of view => implemment
     camera_coord = find_camera_coord(info->camera);
 

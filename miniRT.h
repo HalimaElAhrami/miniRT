@@ -39,13 +39,7 @@ typedef struct s_img{
 	int		endian;
 } t_img;
 
-typedef struct s_mlx{
-    char	*name;
-	void	*mlx_c;
-	void	*mlx_w;
-    int		color;
-    t_img	img;
-}	t_mlx;
+
 
 typedef struct s_vect{
 	float x;
@@ -151,6 +145,14 @@ typedef struct s_info
     t_cy *cy;
 }t_info;
 
+typedef struct s_mlx{
+    t_info  *info;
+    char	*name;
+	void	*mlx_c;
+	void	*mlx_w;
+    int		color;
+    t_img	img;
+}	t_mlx;
 // creat new header for object
 
 
@@ -204,7 +206,7 @@ float plan(t_pl pl, t_ray ray);
 
 
 int check_shadow(t_info *info, t_vect hit_point);
-t_color shdow(t_ray ray,int t_min,t_info *info, t_color object_color);
+t_color	shdow(t_ray ray, float t_min, t_info *info, t_color color);
 
 //=========================== add to parssing
 

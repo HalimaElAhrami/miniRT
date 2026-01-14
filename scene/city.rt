@@ -1,0 +1,17 @@
+# ===== Ambient + Light + Camera =====
+A 0.5 255,255,255
+L 10,10,10 1 255,255,255
+C 0,5,10 0,-0.3,-1 70
+
+# ===== Ground =====
+pl 0,-1,0 0,1,0 50,50,50
+
+# ===== Houses =====
+# House 1 (Cylinder building)
+cy -2,0,-3 0,1,0 1 3 200,180,120
+
+# House 2 (Sphere building / rounded dome)
+sp 0,0,-3 1.5 255,220,180
+
+# House 3 (Cylinder building)
+cy 2,0,-3 0,1,0 1 2.5 180,200,255
