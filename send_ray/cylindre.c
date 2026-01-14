@@ -6,7 +6,7 @@
 /*   By: lasoubai <lasoubai@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/15 21:58:28 by lasoubai          #+#    #+#             */
-/*   Updated: 2026/01/13 16:05:54 by lasoubai         ###   ########.fr       */
+/*   Updated: 2026/01/14 10:55:10 by lasoubai         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -24,7 +24,7 @@
 
 //re implemment it
 
-// int  check_cy_inters(t_cy *cy,t_ray ray )
+// float check_cy_inters(t_cy *cy,t_ray ray )
 // {
 //   float a;
 //   float b;
@@ -32,6 +32,7 @@
 //   float t;
 //   float lenght;
 //   float delta;
+//   float h;
 //   t_vect x;
  
 
@@ -43,22 +44,25 @@
 //     c = lenght - powf(dot(x,cy->axis_v) ,2.0)- (powf(cy->ray,2.0)) ;
 //     delta = powf(b,2.0) - (4 * a * c);
    
-//     printf("delta = %f\n",delta);
-//     printf("a= %f\n",a);
-//     printf("b = %f\n",b);
-//     printf("c = %f\n",c);
+//     // printf("delta = %f\n",delta);
+//     // printf("a= %f\n",a);
+//     // printf("b = %f\n",b);
+//     // printf("c = %f\n",c);
 
 
 //    if (delta >= 0)
 // 	  {
-// 		t = (-b - sqrtf(delta)) / (2 * a);printf("=====t1 = %f\n",t);
+// 		t = (-b - sqrtf(delta)) / (2 * a);//printf("=====t1 = %f\n",t);
     
 // 		if (t > (-b + sqrtf(delta)) / (2 * a) &&  (-b + sqrtf(delta)) / (2 * a) > 0)
 //     {
-//       t = (-b + sqrtf(delta)) / (2 * a);printf("=====t2 = %f\n",t);
-// 		  return (t);
-//     }
-			
+//       t = (-b + sqrtf(delta)) / (2 * a);//printf("=====t2 = %f\n",t);
+	
+//     } 
+// 		h = dot(sub_vect(add_vect(ray.origine, scalar(ray.direct, t)),cy->center),cy->axis_v);
+// 	if (h < 0 || h > cy->height)
+//     	return (-1);	
+// 	 return (t);
 // 	  }
 //     else 
 //         return (-1); 
@@ -89,6 +93,7 @@ float	check_cy_inters(t_cy *cy, t_ray ray)
 	float	t;
 	float	h;
 
+	cy->axis_v = normalization(cy->axis_v);
 	oc = sub_vect(ray.origine, cy->center);
 	a = 1.0f - powf(dot(ray.direct, cy->axis_v), 2.0f);
 	b = 2.0f * (dot(ray.direct, oc)- dot(ray.direct, cy->axis_v) * dot(oc, cy->axis_v));
@@ -104,7 +109,9 @@ float	check_cy_inters(t_cy *cy, t_ray ray)
 	if (t <= 0)
 		return (-1);
 	h = dot(sub_vect(add_vect(ray.origine, scalar(ray.direct, t)),cy->center),cy->axis_v);
-	if (h < 0 || h > cy->height)
-    return (-1);
+	// if (h < 0 || h > cy->height)
+    // 	return (-1);
+	if (h < -cy->height/2 || h > cy->height/2 )
+			return (-1);
 	return (t);
 }

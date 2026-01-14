@@ -6,7 +6,7 @@
 /*   By: lasoubai <lasoubai@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/17 11:06:04 by lasoubai          #+#    #+#             */
-/*   Updated: 2026/01/14 00:57:26 by lasoubai         ###   ########.fr       */
+/*   Updated: 2026/01/14 10:14:00 by lasoubai         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -67,6 +67,8 @@ t_coord find_camera_coord(t_camera camera)
     }
     coord.right = normalization(coord.right);
     coord.up = cross(coord.right,coord.forward);
+    // coord.up = cross(coord.forward,coord.right);
+    
     coord.up = normalization(coord.up);// caz the result may be not normalize and we want unit vect for direction
     return(coord);
 }
