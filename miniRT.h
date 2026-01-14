@@ -6,7 +6,7 @@
 /*   By: lasoubai <lasoubai@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/11 07:35:24 by lasoubai          #+#    #+#             */
-/*   Updated: 2026/01/14 11:22:57 by lasoubai         ###   ########.fr       */
+/*   Updated: 2026/01/15 00:52:31 by lasoubai         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -205,9 +205,11 @@ float sphere(t_sp s, t_ray ray);
 float plan(t_pl pl, t_ray ray);
 
 
-int check_shadow(t_info *info, t_vect hit_point);
-t_color	shdow(t_ray ray, float t_min, t_info *info, t_color color);
-
+int check_shadow(t_info *info, t_vect hit_point,t_vect normal);
+t_color	shdow(t_ray ray, float t_min, t_info *info, t_color color,t_vect normal);
+t_vect get_sphere_normal(t_sp sphere, t_vect hit_point);
+t_vect get_cylinder_normal(t_cy cylinder, t_vect hit_point);
+t_vect get_plane_normal(t_pl plane,t_ray ray);
 //=========================== add to parssing
 
 t_sp *new_sp_node(t_sp sp_);
