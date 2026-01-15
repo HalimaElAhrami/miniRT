@@ -28,8 +28,9 @@
 #include<math.h>
 
 // #define PI 3.14
-#define H 1000
-#define W 1000
+#define H 500
+#define W 500
+
 
 typedef struct s_img{
 	void	*imgs;
@@ -38,8 +39,6 @@ typedef struct s_img{
 	int		line_len;
 	int		endian;
 } t_img;
-
-
 
 typedef struct s_vect{
 	float x;
@@ -153,6 +152,33 @@ typedef struct s_mlx{
     int		color;
     t_img	img;
 }	t_mlx;
+
+typedef struct s_hit  
+{
+    float   t;
+    t_vect  normal;
+    t_color color;
+}   t_hit;
+
+typedef struct s_fcolor
+{
+    float r;
+    float g;
+    float b;
+}   t_fcolor;
+
+typedef  struct  init
+{
+	float	a;
+	float	b;
+	float	c;
+	float	delta;
+	float	t1;
+	float	t2;
+	float	t;
+	float	h;
+
+}t_init;
 // creat new header for object
 
 
@@ -196,6 +222,7 @@ float	magnaitude(t_vect v);
 float	dot(t_vect v, t_vect w);
 
 void	ft_init(t_mlx *mx);
+void    check_objects(t_info *info, t_ray ray, t_hit *hit);
 void	ft_put(t_mlx *mx, t_info *scene_info);
 void	ft_evant(t_mlx *mx);
 
@@ -206,7 +233,7 @@ float plan(t_pl pl, t_ray ray);
 
 
 int check_shadow(t_info *info, t_vect hit_point,t_vect normal);
-t_color	shdow(t_ray ray, float t_min, t_info *info, t_color color,t_vect normal);
+t_color shdow(t_ray ray, t_info *info, t_hit hit);
 t_vect get_sphere_normal(t_sp sphere, t_vect hit_point);
 t_vect get_cylinder_normal(t_cy cylinder, t_vect hit_point);
 t_vect get_plane_normal(t_pl plane,t_ray ray);
