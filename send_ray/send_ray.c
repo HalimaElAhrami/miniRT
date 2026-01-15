@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   send_ray.c                                         :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: lasoubai <lasoubai@student.1337.ma>        +#+  +:+       +#+        */
+/*   By: h-el-ahr <h-el-ahr@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/17 11:06:04 by lasoubai          #+#    #+#             */
-/*   Updated: 2026/01/14 10:14:00 by lasoubai         ###   ########.fr       */
+/*   Updated: 2026/01/15 14:55:10 by h-el-ahr         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,7 +14,7 @@
 
 t_vect	find_pxel_in_view_port(float x, float y, t_info *info)
 {
-	t_vect	Pixel_to_3d;
+	t_vect	pixel_to_3d;
 	float	ratio;
 	float	half_h;
 
@@ -22,14 +22,14 @@ t_vect	find_pxel_in_view_port(float x, float y, t_info *info)
 	ratio = (float)W / (float)H;
 	x = (x + 0.5) / (float)(W - 1);
 	y = (y + 0.5) / (float)(H - 1);
-	Pixel_to_3d.x = (x * 2) - 1;
-	Pixel_to_3d.y = 1 - (y * 2);
-	Pixel_to_3d.z = 0;
-	Pixel_to_3d.x *= ratio * half_h;
-	Pixel_to_3d.y *= half_h;
+	pixel_to_3d.x = (x * 2) - 1;
+	pixel_to_3d.y = 1 - (y * 2);
+	pixel_to_3d.z = 0;
+	pixel_to_3d.x *= ratio * half_h;
+	pixel_to_3d.y *= half_h;
 	info->camera.h = 2 * half_h;
 	info->camera.w = info->camera.h * ratio;
-	return (Pixel_to_3d);
+	return (pixel_to_3d);
 }
 
 t_coord	find_camera_coord(t_camera camera)

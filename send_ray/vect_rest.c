@@ -1,3 +1,15 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   vect_rest.c                                        :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: h-el-ahr <h-el-ahr@student.1337.ma>        +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/01/15 11:44:53 by h-el-ahr          #+#    #+#             */
+/*   Updated: 2026/01/15 14:58:19 by h-el-ahr         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
 #include "../miniRT.h"
 
 t_vect	normalization(t_vect v)
@@ -24,7 +36,7 @@ float	dot(t_vect v, t_vect w)
 
 t_vect	cross(t_vect v, t_vect w)
 {
-	t_vect c;
+	t_vect	c;
 
 	c.x = v.y * w.z - v.z * w.y;
 	c.y = v.z * w.x - v.x * w.z;

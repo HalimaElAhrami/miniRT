@@ -3,12 +3,13 @@
 /*                                                        :::      ::::::::   */
 /*   vector.c                                           :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: lasoubai <lasoubai@student.1337.ma>        +#+  +:+       +#+        */
+/*   By: h-el-ahr <h-el-ahr@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/01/06 11:20:23 by lasoubai          #+#    #+#             */
-/*   Updated: 2026/01/06 21:18:19 by lasoubai         ###   ########.fr       */
+/*   Created: 2026/01/15 11:45:26 by h-el-ahr          #+#    #+#             */
+/*   Updated: 2026/01/15 14:41:05 by h-el-ahr         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
+
 #include "../miniRT.h"
 
 t_vect	add_vect(t_vect v1, t_vect v2)

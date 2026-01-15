@@ -1,3 +1,15 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   check_shadow.c                                     :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: h-el-ahr <h-el-ahr@student.1337.ma>        +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/01/15 11:44:19 by h-el-ahr          #+#    #+#             */
+/*   Updated: 2026/01/15 14:49:38 by h-el-ahr         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
 #include "../miniRT.h"
 
 static int	shadow_sphere(t_sp *sp, t_ray ray, float light_dist)
@@ -50,7 +62,6 @@ static t_ray	create_shadow_ray(t_vect hit_point, t_vect light_pos,
 
 	dir = sub_vect(light_pos, hit_point);
 	ray.origine = add_vect(hit_point, scalar(normalization(normal), 0.001));
-		// normal
 	ray.direct = normalization(dir);
 	return (ray);
 }

@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   cylindre.c                                         :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: lasoubai <lasoubai@student.1337.ma>        +#+  +:+       +#+        */
+/*   By: h-el-ahr <h-el-ahr@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/15 21:58:28 by lasoubai          #+#    #+#             */
-/*   Updated: 2026/01/14 11:26:49 by lasoubai         ###   ########.fr       */
+/*   Updated: 2026/01/15 14:50:02 by h-el-ahr         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,6 +23,7 @@ static void	int_it(t_init *v)
 	v->t = 0.0;
 	v->h = 0.0;
 }
+
 float	check_cy_inters(t_cy *cy, t_ray ray)
 {
 	t_vect	oc;

@@ -1,7 +1,18 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   ray.c                                              :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: h-el-ahr <h-el-ahr@student.1337.ma>        +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/01/15 11:44:38 by h-el-ahr          #+#    #+#             */
+/*   Updated: 2026/01/15 14:52:13 by h-el-ahr         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
 
 #include "../miniRT.h"
 
-t_vect	RayEquation(t_vect origin, t_vect dir, float t)
+t_vect	ray_equation(t_vect origin, t_vect dir, float t)
 {
 	t_vect	p;
 

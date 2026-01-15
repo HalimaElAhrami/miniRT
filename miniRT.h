@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   miniRT.h                                           :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: lasoubai <lasoubai@student.1337.ma>        +#+  +:+       +#+        */
+/*   By: h-el-ahr <h-el-ahr@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/11 07:35:24 by lasoubai          #+#    #+#             */
-/*   Updated: 2026/01/15 00:52:31 by lasoubai         ###   ########.fr       */
+/*   Updated: 2026/01/15 14:53:56 by h-el-ahr         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -28,8 +28,8 @@
 #include<math.h>
 
 // #define PI 3.14
-#define H 500
-#define W 500
+#define H 800
+#define W 800
 
 
 typedef struct s_img{
@@ -226,8 +226,7 @@ void    check_objects(t_info *info, t_ray ray, t_hit *hit);
 void	ft_put(t_mlx *mx, t_info *scene_info);
 void	ft_evant(t_mlx *mx);
 
-
-t_vect RayEquation(t_vect origin, t_vect dir, float t);
+t_vect	ray_equation(t_vect origin, t_vect dir, float t);
 float sphere(t_sp s, t_ray ray);
 float plan(t_pl pl, t_ray ray);
 

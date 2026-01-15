@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   main.c                                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: lasoubai <lasoubai@student.1337.ma>        +#+  +:+       +#+        */
+/*   By: h-el-ahr <h-el-ahr@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/11 07:34:48 by lasoubai          #+#    #+#             */
-/*   Updated: 2026/01/13 22:10:24 by lasoubai         ###   ########.fr       */
+/*   Updated: 2026/01/15 14:51:25 by h-el-ahr         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -48,6 +48,5 @@ int	main(int ac, char **av)
 	ft_put(mx, info);
 	ft_evant(mx);
 	mlx_loop(mx->mlx_c);
-	// free info
 	return (0);
 }

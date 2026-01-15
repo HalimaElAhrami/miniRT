@@ -1,3 +1,15 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   shadow.c                                           :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: h-el-ahr <h-el-ahr@student.1337.ma>        +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/01/15 11:44:50 by h-el-ahr          #+#    #+#             */
+/*   Updated: 2026/01/15 14:57:49 by h-el-ahr         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
 #include "../miniRT.h"
 
 static float	compute_lambert(t_ray ray, t_hit hit, t_info *info, t_vect *p)
@@ -17,11 +29,11 @@ static float	compute_lambert(t_ray ray, t_hit hit, t_info *info, t_vect *p)
 static void	ambient_color(t_info *info, t_hit hit, t_fcolor *c)
 {
 	c->r = (hit.color.r / 255.0) * (info->Ambient.color.r / 255.0)
-		* info->Ambient.ratio;
+		* info->Ambient.ratio * 0.9;
 	c->g = (hit.color.g / 255.0) * (info->Ambient.color.g / 255.0)
-		* info->Ambient.ratio;
+		* info->Ambient.ratio * 0.9;
 	c->b = (hit.color.b / 255.0) * (info->Ambient.color.b / 255.0)
-		* info->Ambient.ratio;
+		* info->Ambient.ratio * 0.9;
 }
 
 static void	add_light(t_info *info, t_hit hit, float lambert, t_fcolor *c)
