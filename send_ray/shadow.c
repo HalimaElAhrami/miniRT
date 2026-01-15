@@ -1,61 +1,52 @@
 #include "../miniRT.h"
 
-
-
-static float   compute_lambert(t_ray ray, t_hit hit, t_info *info, t_vect *p)
+static float	compute_lambert(t_ray ray, t_hit hit, t_info *info, t_vect *p)
 {
-    t_vect light_dir;
-    float  lambert;
+	t_vect	light_dir;
+	float	lambert;
 
-    *p = add_vect(ray.origine, scalar(ray.direct, hit.t));
-    light_dir = sub_vect(info->light.posit, *p);
-    light_dir = normalization(light_dir);
-    lambert = dot(normalization(hit.normal), light_dir);
-    if (lambert < 0)
-        lambert = 0;
-    return (lambert);
+	*p = add_vect(ray.origine, scalar(ray.direct, hit.t));
+	light_dir = sub_vect(info->light.posit, *p);
+	light_dir = normalization(light_dir);
+	lambert = dot(normalization(hit.normal), light_dir);
+	if (lambert < 0)
+		lambert = 0;
+	return (lambert);
 }
 
-static void    ambient_color(t_info *info, t_hit hit, t_fcolor *c)
+static void	ambient_color(t_info *info, t_hit hit, t_fcolor *c)
 {
-    c->r = (hit.color.r / 255.0)
-        * (info->Ambient.color.r / 255.0)
-        * info->Ambient.ratio;
-    c->g = (hit.color.g / 255.0)
-        * (info->Ambient.color.g / 255.0)
-        * info->Ambient.ratio;
-    c->b = (hit.color.b / 255.0)
-        * (info->Ambient.color.b / 255.0)
-        * info->Ambient.ratio;
+	c->r = (hit.color.r / 255.0) * (info->Ambient.color.r / 255.0)
+		* info->Ambient.ratio;
+	c->g = (hit.color.g / 255.0) * (info->Ambient.color.g / 255.0)
+		* info->Ambient.ratio;
+	c->b = (hit.color.b / 255.0) * (info->Ambient.color.b / 255.0)
+		* info->Ambient.ratio;
 }
 
-static void    add_light(t_info *info, t_hit hit,
-                  float lambert, t_fcolor *c)
+static void	add_light(t_info *info, t_hit hit, float lambert, t_fcolor *c)
 {
-    c->r += (hit.color.r / 255.0)
-        * (info->light.color.r / 255.0)
-        * info->light.ratio * lambert;
-    c->g += (hit.color.g / 255.0)
-        * (info->light.color.g / 255.0)
-        * info->light.ratio * lambert;
-    c->b += (hit.color.b / 255.0)
-        * (info->light.color.b / 255.0)
-        * info->light.ratio * lambert;
+	c->r += (hit.color.r / 255.0) * (info->light.color.r / 255.0)
+		* info->light.ratio * lambert;
+	c->g += (hit.color.g / 255.0) * (info->light.color.g / 255.0)
+		* info->light.ratio * lambert;
+	c->b += (hit.color.b / 255.0) * (info->light.color.b / 255.0)
+		* info->light.ratio * lambert;
 }
 
-t_color shdow(t_ray ray, t_info *info, t_hit hit)
+t_color	shdow(t_ray ray, t_info *info, t_hit hit)
 {
-    t_vect   hit_point;
-    t_fcolor fc;
-    t_color  out;
-    float    lambert;
+	t_vect		hit_point;
+	t_fcolor	fc;
+	t_color		out;
+	float		lambert;
 
-    lambert = compute_lambert(ray, hit, info, &hit_point);
-    ambient_color(info, hit, &fc);
-    if (!check_shadow(info, hit_point, hit.normal))
-        add_light(info, hit, lambert, &fc);
-    out.r = (int)(fc.r * 255);
-    out.g = (int)(fc.g * 255);
-    out.b = (int)(fc.b * 255);
-    return (out);
+	lambert = compute_lambert(ray, hit, info, &hit_point);
+	ambient_color(info, hit, &fc);
+	if (!check_shadow(info, hit_point, hit.normal))
+		add_light(info, hit, lambert, &fc);
+	out.r = (int)(fc.r * 255);
+	out.g = (int)(fc.g * 255);
+	out.b = (int)(fc.b * 255);
+	return (out);
 }

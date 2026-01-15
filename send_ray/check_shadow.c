@@ -42,18 +42,20 @@ static int	shadow_plane(t_pl *pl, t_ray ray, float light_dist)
 	return (0);
 }
 
-static t_ray	create_shadow_ray(t_vect hit_point, t_vect light_pos,t_vect normal)
+static t_ray	create_shadow_ray(t_vect hit_point, t_vect light_pos,
+		t_vect normal)
 {
 	t_ray	ray;
 	t_vect	dir;
 
 	dir = sub_vect(light_pos, hit_point);
-	ray.origine = add_vect(hit_point, scalar(normalization(normal), 0.001));//normal
+	ray.origine = add_vect(hit_point, scalar(normalization(normal), 0.001));
+		// normal
 	ray.direct = normalization(dir);
 	return (ray);
 }
 
-int	check_shadow(t_info *info, t_vect hit_point,t_vect normal)
+int	check_shadow(t_info *info, t_vect hit_point, t_vect normal)
 {
 	t_vect	light_dir;
 	t_ray	shadow_ray;
@@ -61,7 +63,7 @@ int	check_shadow(t_info *info, t_vect hit_point,t_vect normal)
 
 	light_dir = sub_vect(info->light.posit, hit_point);
 	light_dist = magnaitude(light_dir);
-	shadow_ray = create_shadow_ray(hit_point, info->light.posit,normal);
+	shadow_ray = create_shadow_ray(hit_point, info->light.posit, normal);
 	if (shadow_sphere(info->sp, shadow_ray, light_dist))
 		return (1);
 	if (shadow_cylinder(info->cy, shadow_ray, light_dist))

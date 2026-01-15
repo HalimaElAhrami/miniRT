@@ -20,7 +20,6 @@ void	ft_init(t_mlx *mx)
 		free(mx->mlx_c);
 		exit((ft_putstr_fd("error\n", 2), 1));
 	}
-	mx->img.pixel = mlx_get_data_addr(mx->img.imgs, &mx->img.bp, &mx->img.line_len,
-			&mx->img.endian);
+	mx->img.pixel = mlx_get_data_addr(mx->img.imgs, &mx->img.bp,
+			&mx->img.line_len, &mx->img.endian);
 }
-

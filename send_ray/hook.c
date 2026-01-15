@@ -2,22 +2,22 @@
 
 static int	ft_close(t_mlx *mx)
 {
-    mlx_destroy_image(mx->mlx_c, mx->img.imgs);
+	mlx_destroy_image(mx->mlx_c, mx->img.imgs);
 	mlx_destroy_window(mx->mlx_c, mx->mlx_w);
 	mlx_destroy_display(mx->mlx_c);
-	while(mx->info->cy)
+	while (mx->info->cy)
 	{
 		free(mx->info->cy);
 		mx->info->cy = mx->info->cy->next;
 	}
-	if(mx->info->pl)
+	if (mx->info->pl)
 		free(mx->info->pl);
-	if(mx->info->sp)
+	if (mx->info->sp)
 		free(mx->info->sp);
-	if(mx->info)
+	if (mx->info)
 		free(mx->info);
 	free(mx->mlx_c);
-	exit (0);
+	exit(0);
 }
 
 static int	ft_key(int key, t_mlx *mx, t_info *scene_info)

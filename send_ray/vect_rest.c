@@ -1,9 +1,9 @@
 #include "../miniRT.h"
 
-t_vect normalization(t_vect v)
+t_vect	normalization(t_vect v)
 {
-	t_vect u;
-	float m;
+	t_vect	u;
+	float	m;
 
 	m = magnaitude(v);
 	if (m == 0)
@@ -16,13 +16,13 @@ t_vect normalization(t_vect v)
 
 float	dot(t_vect v, t_vect w)
 {
-	float d;
+	float	d;
 
 	d = v.x * w.x + v.y * w.y + v.z * w.z;
 	return (d);
 }
 
-t_vect cross(t_vect v, t_vect w)
+t_vect	cross(t_vect v, t_vect w)
 {
 	t_vect c;
 
