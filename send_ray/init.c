@@ -1,6 +1,5 @@
 #include "../miniRT.h"
 
-
 void	ft_init(t_mlx *mx)
 {
 	mx->mlx_c = mlx_init();

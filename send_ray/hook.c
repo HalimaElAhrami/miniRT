@@ -1,6 +1,5 @@
 #include "../miniRT.h"
 
-
 static int	ft_close(t_mlx *mx)
 {
     mlx_destroy_image(mx->mlx_c, mx->img.imgs);

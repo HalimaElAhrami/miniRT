@@ -28,61 +28,19 @@ static int  valid_rgb(int  r , int  g,int b)
 
 static void ft_pixl(int x, int y, t_mlx *mx, t_info *info)
 {
-    t_ray ray;
-    float t_min;
-    t_color object_color;
-    int in_shadow;
-    int col;
-    t_vect normal;
-    t_vect vect;
-    
+    t_ray  ray;
+    t_hit  hit;
+
     ray = send_ray(x, y, info);
-    t_min = INFINITY;
+    hit.t = INFINITY;
     mx->color = 0x000000;
-    t_sp* sp = info->sp;
-    while (sp)
+    check_objects(info, ray, &hit);
+    if (hit.t != INFINITY)
     {
-        sp->t = sphere(*sp, ray);
-        if (sp->t > 0 && sp->t < t_min)
-        { 
-            t_min = sp->t ;
-            vect = RayEquation(ray.origine, ray.direct, t_min);
-            normal = get_sphere_normal(*sp, vect);
-            object_color = sp->color;
-        }
-        sp = sp->next;
+        hit.color = shdow(ray, info, hit);
+        mx->color = valid_rgb(hit.color.r, hit.color.g, hit.color.b);
     }
-    t_cy *cy = info->cy;
-    while (cy)
-    {
-        cy->t = check_cy_inters(cy, ray);
-        if (cy->t  > 0 && cy->t  < t_min) 
-        { 
-            t_min = cy->t ;
-             vect = RayEquation(ray.origine, ray.direct, t_min);
-            normal = get_cylinder_normal(*cy, vect);
-            object_color = cy->color;
-        }
-      cy = cy->next;
-    }
-  t_pl *pl= info->pl;
-    while (pl)
-    {
-       pl->t = plan(*pl ,ray);
-        if (pl->t > 0 && pl->t < t_min)
-        {
-            t_min = pl->t;
-            normal = get_plane_normal(*pl,ray);
-            object_color = pl->color;
-        }
-               pl = pl->next;
-    } 
-    if (t_min!= INFINITY && t_min > 0)
-    {
-        object_color = shdow(ray,t_min ,info, object_color,normal);
-        mx->color = valid_rgb(object_color.r, object_color.g, object_color.b);
-    }
-    pixel_put(&mx->img, x, y,mx->color);
+    pixel_put(&mx->img, x, y, mx->color);
 }
 
 void	ft_put(t_mlx *mx, t_info *info)
