@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   get_next_line_utils.c                              :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: lasoubai <marvin@42.fr>                    +#+  +:+       +#+        */
+/*   By: lasoubai <lasoubai@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/09 18:05:38 by lasoubai          #+#    #+#             */
-/*   Updated: 2024/12/22 19:21:55 by lasoubai         ###   ########.fr       */
+/*   Updated: 2026/01/15 16:45:57 by lasoubai         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -26,7 +26,7 @@ int	len(char *str)
 	return (i);
 }
 
-char	*ft_strdup(char *str)
+char	*ft_strdup_g(char *str)
 {
 	int		i;
 	char	*p;
@@ -47,7 +47,7 @@ char	*ft_strdup(char *str)
 	return (p);
 }
 
-char	*ft_strjoin(char *rest, char *rd)
+char	*ft_strjoin_g(char *rest, char *rd)
 {
 	int		j;
 	int		i;
@@ -92,7 +92,7 @@ char	*ft_strch(char *rest, char nl)
 	return (NULL);
 }
 
-char	*ft_substr(char *rest, int start, int ln)
+char	*ft_substr_g(char *rest, int start, int ln)
 {
 	char	*p;
 	int		i;

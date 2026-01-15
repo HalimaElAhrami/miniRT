@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   get_next_line.h                                    :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: lasoubai <marvin@42.fr>                    +#+  +:+       +#+        */
+/*   By: lasoubai <lasoubai@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/09 11:07:38 by lasoubai          #+#    #+#             */
-/*   Updated: 2024/12/21 23:42:24 by lasoubai         ###   ########.fr       */
+/*   Updated: 2026/01/15 16:46:18 by lasoubai         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -25,9 +25,9 @@
 
 char	*get_next_line(int fd);
 int		len(char *str);
-char	*ft_strdup(char *str);
-char	*ft_strjoin(char *rest, char *rd);
+char	*ft_strdup_g(char *str);
+char	*ft_strjoin_g(char *rest, char *rd);
 char	*ft_strch(char *rest, char nl);
-char	*ft_substr(char *rest, int start, int ln);
+char	*ft_substr_g(char *rest, int start, int ln);
 
 #endif
