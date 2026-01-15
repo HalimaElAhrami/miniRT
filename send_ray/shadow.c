@@ -91,7 +91,6 @@ t_vect get_cylinder_normal(t_cy cylinder, t_vect hit_point)
 
 
 
-
     projection = scalar(cylinder.axis_v, dot_proj);
     normal = sub_vect(oc, projection);
     normal = normalization(normal);
@@ -101,11 +100,6 @@ t_vect get_cylinder_normal(t_cy cylinder, t_vect hit_point)
 t_vect get_plane_normal(t_pl plane,t_ray ray)
 {
 
-	if (dot(ray.direct, plane.normal_v) > 0)
-	{
-		
-		plane.normal_v = scalar(plane.normal_v, -1.0);
-	}
     return (normalization(plane.normal_v));
 }
 t_vect get_sphere_normal(t_sp sphere, t_vect hit_point)
@@ -153,6 +147,7 @@ float final_color_b;
     
 
     light_dir = sub_vect(info->light.posit, hit_point);
+   
     light_dir = normalization(light_dir);
     
     lambert = dot(normalization(normal) , light_dir);
