@@ -6,7 +6,7 @@
 /*   By: h-el-ahr <h-el-ahr@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/17 11:06:04 by lasoubai          #+#    #+#             */
-/*   Updated: 2026/01/15 14:55:10 by h-el-ahr         ###   ########.fr       */
+/*   Updated: 2026/01/17 22:42:46 by h-el-ahr         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,7 +18,7 @@ t_vect	find_pxel_in_view_port(float x, float y, t_info *info)
 	float	ratio;
 	float	half_h;
 
-	half_h = tanf((info->camera.Fov / 2) * (M_PI / 180.0));
+	half_h = tanf((info->camera.fov / 2) * (M_PI / 180.0));
 	ratio = (float)W / (float)H;
 	x = (x + 0.5) / (float)(W - 1);
 	y = (y + 0.5) / (float)(H - 1);

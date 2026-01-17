@@ -10,141 +10,124 @@
 /*                                                                            */
 /* ************************************************************************** */
 
-
 #include "../miniRT.h"
 
-static int loop_check_num(char **sp_coord, char **sp_color, char **sp_nrml_v)
+static int	loop_check_num(char **sp_coord, char **sp_color, char **sp_nrml_v)
 {
-    int i;
+	int	i;
 
-    i = 0;
-    if (!sp_nrml_v)
-    {
-        while (sp_coord[i] && sp_color[i] && sp_color[i][0] != '\n')
-        {   
-            if (!check_num(sp_coord[i]) && !check_num(sp_color[i]))
-                i++;
-            else 
-                break;
-        }
-        return(i);
-    }
-        while (sp_coord [i] && sp_color[i] && sp_nrml_v[i]
-            && sp_color[i][0] != '\n')
-        {   
-            if (!check_num(sp_coord[i]) && !check_num(sp_color[i]) 
-            && !check_num(sp_nrml_v[i]))
-                i++;
-            else 
-                break;
-        }    
-    return(i); 
+	i = 0;
+	if (!sp_nrml_v)
+	{
+		while (sp_coord[i] && sp_color[i] && sp_color[i][0] != '\n')
+		{
+			if (!check_num(sp_coord[i]) && !check_num(sp_color[i]))
+				i++;
+			else
+				break ;
+		}
+		return (i);
+	}
+	while (sp_coord[i] && sp_color[i] && sp_nrml_v[i] && sp_color[i][0] != '\n')
+	{
+		if (!check_num(sp_coord[i]) && !check_num(sp_color[i])
+			&& !check_num(sp_nrml_v[i]))
+			i++;
+		else
+			break ;
+	}
+	return (i);
 }
 
-int check_store_sp(char **sp_line, t_info **scene_inf)
+int	check_store_sp(char **sp_line, t_info **scene_inf)
 {
-    char **sp_coord;
-    char **sp_color;
-    t_sp sp;
-    
-    // if (check_nb_arg(sp_line, 4))
-    //     return (1);
-    sp_coord = ft_split(sp_line[1], ',');
-    sp_color = ft_split(sp_line[3], ',');
-    if (!sp_coord || !sp_color)
-        return (1);
-    if(loop_check_num(sp_coord, sp_color, NULL) != 3)
-    {
-        ft_free_ptr_array(sp_color);
-        ft_free_ptr_array(sp_coord);
-        return(1); 
-    }
-    sp.ray = ft_atof(sp_line[2]) / 2;
-    store_info_sp(&sp,sp_coord,sp_color);
-    if (check_color(sp.color.r, sp.color.g, sp.color.b))
-    {
-        ft_free_ptr_array(sp_color);
-        ft_free_ptr_array(sp_coord);
-        return (1) ; 
-    }
-    add_back_sp(scene_inf,sp);
-    ft_free_ptr_array(sp_color);
-    ft_free_ptr_array(sp_coord);
-    return (0);
+	char	**sp_coord;
+	char	**sp_color;
+	t_sp	sp;
+
+	// if (check_nb_arg(sp_line, 4))
+	//     return (1);
+	sp_coord = ft_split(sp_line[1], ',');
+	sp_color = ft_split(sp_line[3], ',');
+	if (!sp_coord || !sp_color)
+	{
+		if(sp_color)
+			ft_free_ptr_array(sp_color);
+		if (sp_coord)
+			ft_free_ptr_array(sp_coord);
+		return (1);
+	}
+		
+	if (loop_check_num(sp_coord, sp_color, NULL) != 3)
+	{
+		ft_free_ptr_array(sp_color);
+		ft_free_ptr_array(sp_coord);
+		return (1);
+	}
+	sp.ray = ft_atof(sp_line[2]) / 2;
+	store_info_sp(&sp, sp_coord, sp_color);
+	if (check_color(sp.color.r, sp.color.g, sp.color.b))
+		return ((ft_free_ptr_array(sp_color), ft_free_ptr_array(sp_coord), 1));
+	add_back_sp(scene_inf, sp);
+	ft_free_ptr_array(sp_color);
+	ft_free_ptr_array(sp_coord);
+	return (0);
 }
 
-int check_store_pl(char **sp_line, t_info **scene_inf)
+int	check_store_pl(char **sp_line, t_info **scene_inf)
 {
-    char **sp_coord;
-    char **sp_color;
-    char **sp_nrml_v;
-    t_pl pl;
+	char	**sp_coord;
+	char	**sp_color;
+	char	**sp_nrml_v;
+	t_pl	pl;
 
-//    if (check_nb_arg(sp_line, 4))
-//         return (1);
-    sp_coord = ft_split(sp_line[1], ',');
-    sp_nrml_v = ft_split(sp_line[2], ',');
-    sp_color = ft_split(sp_line[3], ',');
-    if (!sp_coord || !sp_color || !sp_nrml_v)
-        return (1);
-    if(loop_check_num(sp_coord, sp_color, sp_nrml_v) != 3)
-    {
-        ft_free_ptr_array(sp_color);
-        ft_free_ptr_array(sp_coord);
-        ft_free_ptr_array(sp_nrml_v);
-        return(1);
-    }
-    store_pl_info(&pl,sp_coord,sp_nrml_v,sp_color); 
-    add_back_pl(scene_inf,pl);
-    if (check_color(pl.color.r, pl.color.g, pl.color.b)
-        ||check_coord(pl.normal_v.x,pl.normal_v.y,pl.normal_v.z))
-        {
-            ft_free_ptr_array(sp_color);
-            ft_free_ptr_array(sp_coord);
-            ft_free_ptr_array(sp_nrml_v);
-            return (1);
-        }
-    ft_free_ptr_array(sp_color);
-    ft_free_ptr_array(sp_coord);
-    ft_free_ptr_array(sp_nrml_v);
-    return (0);
+	//    if (check_nb_arg(sp_line, 4))
+	//         return (1);
+	sp_coord = ft_split(sp_line[1], ',');
+	sp_nrml_v = ft_split(sp_line[2], ',');
+	sp_color = ft_split(sp_line[3], ',');
+	if (!sp_coord || !sp_color || !sp_nrml_v)
+		return (1);
+	if (loop_check_num(sp_coord, sp_color, sp_nrml_v) != 3)
+		return ((ft_free_ptr_array(sp_color), ft_free_ptr_array(sp_coord),
+				ft_free_ptr_array(sp_nrml_v), 1));
+	store_pl_info(&pl, sp_coord, sp_nrml_v, sp_color);
+	add_back_pl(scene_inf, pl);
+	if (check_color(pl.color.r, pl.color.g, pl.color.b)
+		|| check_coord(pl.normal_v.x, pl.normal_v.y, pl.normal_v.z))
+		return ((ft_free_ptr_array(sp_color), ft_free_ptr_array(sp_coord),
+				ft_free_ptr_array(sp_nrml_v), 1));
+	ft_free_ptr_array(sp_color);
+	ft_free_ptr_array(sp_coord);
+	ft_free_ptr_array(sp_nrml_v);
+	return (0);
 }
-int check_store_cy(char **sp_line, t_info **scene_inf)
-{
-    char **sp_coord;
-    char **sp_color;
-    char **sp_nrml_v;
-    int i;
-    t_cy cy;
 
-    // if (check_nb_arg(sp_line, 6))
-    //     return (1);
-    sp_coord = ft_split(sp_line[1], ',');
-    sp_nrml_v = ft_split(sp_line[2], ',');
-    sp_color = ft_split(sp_line[5], ',');
-    if (!sp_coord || !sp_color || !sp_nrml_v)
-        return (1);
-    if (loop_check_num(sp_coord, sp_color, sp_nrml_v) != 3)
-    {
-        ft_free_ptr_array(sp_color);
-        ft_free_ptr_array(sp_coord);
-        ft_free_ptr_array(sp_nrml_v);
-         return(1);
-    }
-    store_cy_info(&cy,sp_coord,sp_nrml_v,sp_color);
-    if (check_color(cy.color.r, cy.color.g, cy.color.b)
-        ||check_coord(cy.axis_v.x,cy.axis_v.y,cy.axis_v.z))
-    {
-        ft_free_ptr_array(sp_color);
-        ft_free_ptr_array(sp_coord);
-        ft_free_ptr_array(sp_nrml_v);
-            return (1); 
-    }
-    cy.ray = ft_atof(sp_line[3]) / 2;
-    cy.height = ft_atof(sp_line[4]);
-    add_back_cy(scene_inf,cy);
-    ft_free_ptr_array(sp_color);
-    ft_free_ptr_array(sp_coord);
-    ft_free_ptr_array(sp_nrml_v);
-    return (0);
+int	check_store_cy(char **sp_line, t_info **scene_inf)
+{
+	char	**sp_coord;
+	char	**sp_color;
+	char	**sp_nrml_v;
+	int		i;
+	t_cy	cy;
+
+	// if (check_nb_arg(sp_line, 6))
+	//     return (1);
+	sp_coord = ft_split(sp_line[1], ',');
+	sp_nrml_v = ft_split(sp_line[2], ',');
+	sp_color = ft_split(sp_line[5], ',');
+	if (!sp_coord || !sp_color || !sp_nrml_v)
+		return (1);
+	if (loop_check_num(sp_coord, sp_color, sp_nrml_v) != 3)
+		return ((ft_free_ptr_array(sp_color), ft_free_ptr_array(sp_coord),
+				ft_free_ptr_array(sp_nrml_v), 1));
+	store_cy_info(&cy, sp_coord, sp_nrml_v, sp_color);
+	if (check_color(cy.color.r, cy.color.g, cy.color.b)
+		|| check_coord(cy.axis_v.x, cy.axis_v.y, cy.axis_v.z))
+		return ((ft_free_ptr_array(sp_color), ft_free_ptr_array(sp_coord),
+				ft_free_ptr_array(sp_nrml_v), 1));
+	cy.ray = ft_atof(sp_line[3]) / 2;
+	cy.height = ft_atof(sp_line[4]);
+	return ((add_back_cy(scene_inf, cy), ft_free_ptr_array(sp_color),
+			ft_free_ptr_array(sp_coord), ft_free_ptr_array(sp_nrml_v), 0));
 }

@@ -6,7 +6,7 @@
 /*   By: h-el-ahr <h-el-ahr@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/01/15 11:44:50 by h-el-ahr          #+#    #+#             */
-/*   Updated: 2026/01/15 14:57:49 by h-el-ahr         ###   ########.fr       */
+/*   Updated: 2026/01/17 22:44:58 by h-el-ahr         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,7 +20,7 @@ static float	compute_lambert(t_ray ray, t_hit hit, t_info *info, t_vect *p)
 	*p = add_vect(ray.origine, scalar(ray.direct, hit.t));
 	light_dir = sub_vect(info->light.posit, *p);
 	light_dir = normalization(light_dir);
-	lambert = dot(normalization(hit.normal), light_dir);
+	lambert = dot(hit.normal, light_dir);
 	if (lambert < 0)
 		lambert = 0;
 	return (lambert);
@@ -28,12 +28,12 @@ static float	compute_lambert(t_ray ray, t_hit hit, t_info *info, t_vect *p)
 
 static void	ambient_color(t_info *info, t_hit hit, t_fcolor *c)
 {
-	c->r = (hit.color.r / 255.0) * (info->Ambient.color.r / 255.0)
-		* info->Ambient.ratio * 0.9;
-	c->g = (hit.color.g / 255.0) * (info->Ambient.color.g / 255.0)
-		* info->Ambient.ratio * 0.9;
-	c->b = (hit.color.b / 255.0) * (info->Ambient.color.b / 255.0)
-		* info->Ambient.ratio * 0.9;
+	c->r = (hit.color.r / 255.0) * (info->ambient.color.r / 255.0)
+		* info->ambient.ratio;
+	c->g = (hit.color.g / 255.0) * (info->ambient.color.g / 255.0)
+		* info->ambient.ratio;
+	c->b = (hit.color.b / 255.0) * (info->ambient.color.b / 255.0)
+		* info->ambient.ratio;
 }
 
 static void	add_light(t_info *info, t_hit hit, float lambert, t_fcolor *c)

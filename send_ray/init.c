@@ -16,11 +16,7 @@ void	ft_init(t_mlx *mx)
 {
 	mx->mlx_c = mlx_init();
 	if (mx->mlx_c == NULL)
-	{
-		ft_free_info(&mx->info);
-		free(mx);
-		exit((ft_putstr_fd("error\n", 2), 1));
-	}
+		exit((ft_free_info(&mx->info), free(mx), ft_putstr_fd("error\n", 2), 1));
 	mx->mlx_w = mlx_new_window(mx->mlx_c, W, H, mx->name);
 	if (mx->mlx_w == NULL)
 	{

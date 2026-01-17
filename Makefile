@@ -2,7 +2,7 @@ NAME= miniRT
 
 CC= gcc 
 
-CFLAGS = -g -Wall -Wextra -Werror
+CFLAGS =  -g -Wall -Wextra -Werror
 
 LMATH = -lm
 LMLX = -I/usr/include/minilibx-linux -L/usr/include/minilibx-linux -lmlx_Linux -lX11 -lXext
