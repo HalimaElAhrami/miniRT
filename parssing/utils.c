@@ -6,15 +6,14 @@
 /*   By: lasoubai <lasoubai@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/29 20:34:16 by lasoubai          #+#    #+#             */
-/*   Updated: 2026/01/13 21:27:05 by lasoubai         ###   ########.fr       */
+/*   Updated: 2026/01/17 11:20:14 by lasoubai         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../miniRT.h"
 
-// creat new file for less fct
+
 // what i need to handl in atof
-// red line in atof
 float ft_atof(char *str)
 {
     int				i;
@@ -61,88 +60,6 @@ float ft_atof(char *str)
     }
 	return ((b + f) * sign);
 }
-
-int check_file_name(char *str)
-{
-	char *name;
-	char *ext;
-
-	if (ft_strchr(str,'/'))
-
-
-	{
-		name = ft_strchr(str,'/') + 1;
-		if (!name)
-			return (1);
-	}
-
-	ext = ft_strchr(name,'.');
-	if (!ext)
-		return (1);
-	if (name[0] == '.' && name[1] == 'r' && name[2] == 't')
-		return (1);
-	if (ext[1] == 'r' && ext[2] == 't' && !ext[3])
-		return(0);
-	else 
-		return (1);
-	return (0);
-	
-}
-void store_info_sp(t_sp *sp,char **sp_coord,char **sp_color)
-{
-	sp->center.x = ft_atof(sp_coord[0]);
-    sp->center.y = ft_atof(sp_coord[1]);
-    sp->center.z = ft_atof(sp_coord[2]);
-    sp->color.r = ft_atof(sp_color[0]);
-    sp->color.g = ft_atof(sp_color[1]);
-    sp->color.b = ft_atof(sp_color[2]);
-}
-void store_light_info(char **sp_light_p, char **sp_color, t_info **scene_inf)
-{
-     (*scene_inf)->light.posit.x = ft_atof(sp_light_p[0]);
-     (*scene_inf)->light.posit.y = ft_atof(sp_light_p[1]);
-     (*scene_inf)->light.posit.z = ft_atof(sp_light_p[2]);
-     (*scene_inf)->light.color.r = ft_atoi(sp_color[0]);
-    (*scene_inf)->light.color.g = ft_atoi(sp_color[1]);
-    (*scene_inf)->light.color.b = ft_atoi(sp_color[2]);
-
-}
-void store_camera_info(t_info **scene_inf, char **sp_coord, char **sp_n_v)
-{
-	
-	 (*scene_inf)->camera.posit.x = ft_atof(sp_coord[0]);
-    (*scene_inf)->camera.posit.y = ft_atof(sp_coord[1]);
-    (*scene_inf)->camera.posit.z = ft_atof(sp_coord[2]);
-	(*scene_inf)->camera.forward.x = ft_atof(sp_n_v[0]);
-    (*scene_inf)->camera.forward.y = ft_atof(sp_n_v[1]);
-    (*scene_inf)->camera.forward.z = ft_atof(sp_n_v[2]);
-}
-void  store_pl_info(t_pl *pl,char **sp_coord,char **sp_nrml_v,char **sp_color)
-{
-	pl->posit.x = ft_atof(sp_coord[0]);
-    pl->posit.y = ft_atof(sp_coord[1]);
-    pl->posit.z = ft_atof(sp_coord[2]);
-    pl->normal_v.x = ft_atof(sp_nrml_v[0]);
-    pl->normal_v.y = ft_atof(sp_nrml_v[1]);
-    pl->normal_v.z = ft_atof(sp_nrml_v[2]);
-    pl->color.r = ft_atof(sp_color[0]);
-    pl->color.g = ft_atof(sp_color[1]);
-    pl->color.b = ft_atof(sp_color[2]);
-}
-
-void    store_cy_info(t_cy *cy,char **sp_coord,char **sp_nrml_v,char **sp_color)
-{
-	cy->center.x = ft_atof(sp_coord[0]);
-    cy->center.y = ft_atof(sp_coord[1]);
-    cy->center.z = ft_atof(sp_coord[2]);
-    cy->axis_v.x = ft_atof(sp_nrml_v[0]);
-    cy->axis_v.y = ft_atof(sp_nrml_v[1]);
-    cy->axis_v.z = ft_atof(sp_nrml_v[2]);
-    cy->color.r = ft_atof(sp_color[0]);
-    cy->color.g = ft_atof(sp_color[1]);
-    cy->color.b = ft_atof(sp_color[2]);
-}
-
 int check_num(char *str)
 {
 	int i;//check the implementation
@@ -187,47 +104,3 @@ int check_coord(float x, float y, float z)
         return (1);
 	return (0);
 }
-
-t_sp *new_sp_node(t_sp sp_)
-{
-	t_sp* sp;
-	sp = malloc(sizeof(t_sp));
-	if (!sp)
-		return (NULL);
-	*sp = sp_; 
-	sp->next = NULL;
-	return(sp);
-}
-t_cy *new_cy_node(t_cy cy_)
-{
-	t_cy* cy;
-	cy = malloc(sizeof(t_cy));
-	if (!cy)
-		return (NULL);
-	*cy = cy_;
-	cy->next = NULL;
-	return(cy);
-}
-t_pl *new_pl_node(t_pl pl_)
-{
-	t_pl* pl;
-	pl = malloc(sizeof(t_pl));
-	if (!pl)
-		return (NULL);
-	*pl = pl_;
-	pl->next = NULL;
-	return(pl);
-}
-// t_sp *add_back(t_sp *sp_new,t_sp* sp)
-// {
-// 	t_sp *tmp;
-	
-// 	if (!sp)
-// 		return(sp_new);
-// 	tmp = sp;
-// 	while(sp->next)
-// 		sp = sp->next;
-// 	sp->next = sp_new;
-// 	sp = tmp;
-// 	return(sp);
-// }

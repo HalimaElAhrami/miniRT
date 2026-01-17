@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   get_next_line.c                                    :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: lasoubai <marvin@42.fr>                    +#+  +:+       +#+        */
+/*   By: lasoubai <lasoubai@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/09 11:13:31 by lasoubai          #+#    #+#             */
-/*   Updated: 2024/12/22 19:34:44 by lasoubai         ###   ########.fr       */
+/*   Updated: 2026/01/17 04:34:42 by lasoubai         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -31,7 +31,7 @@ char	*ft_read_buffer(int fd, char *rest)
 		rd[n] = '\0';
 		if (n == 0)
 			break ;
-		rest = ft_strjoin(rest, rd);
+		rest = ft_strjoin_g(rest, rd);
 		if (rest == NULL)
 			return (free(rd), NULL);
 		if (ft_strch(rest, '\n'))
@@ -55,13 +55,13 @@ char	*get_next_line(int fd)
 		return (NULL);
 	tmp = NULL;
 	if (ft_strch(rest, '\n'))
-		tmp = ft_strdup(ft_strch(rest, '\n') + 1);
+		tmp = ft_strdup_g(ft_strch(rest, '\n') + 1);
 	z = len(rest) - len(tmp);
-	line = ft_substr(rest, 0, z);
+	line = ft_substr_g(rest, 0, z);
 	if (line == NULL)
 		return (NULL);
 	free(rest);
-	rest = ft_strdup(tmp);
+	rest = ft_strdup_g(tmp);
 	free(tmp);
 	if (*line == '\0')
 		return (free(line), free(rest), NULL);

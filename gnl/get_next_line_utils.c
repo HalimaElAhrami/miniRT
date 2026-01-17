@@ -6,7 +6,7 @@
 /*   By: lasoubai <lasoubai@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/09 18:05:38 by lasoubai          #+#    #+#             */
-/*   Updated: 2026/01/15 16:45:57 by lasoubai         ###   ########.fr       */
+/*   Updated: 2026/01/17 04:35:15 by lasoubai         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -101,7 +101,7 @@ char	*ft_substr_g(char *rest, int start, int ln)
 	if (!rest)
 		return (NULL);
 	if (start >= len(rest))
-		return (ft_strdup(""));
+		return (ft_strdup_g(""));
 	p = malloc(ln + 1);
 	if (p == NULL)
 		return (NULL);

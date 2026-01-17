@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   hook.c                                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: h-el-ahr <h-el-ahr@student.1337.ma>        +#+  +:+       +#+        */
+/*   By: lasoubai <lasoubai@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/01/15 11:43:56 by h-el-ahr          #+#    #+#             */
-/*   Updated: 2026/01/15 14:50:57 by h-el-ahr         ###   ########.fr       */
+/*   Updated: 2026/01/17 14:47:42 by lasoubai         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,18 +17,21 @@ static int	ft_close(t_mlx *mx)
 	mlx_destroy_image(mx->mlx_c, mx->img.imgs);
 	mlx_destroy_window(mx->mlx_c, mx->mlx_w);
 	mlx_destroy_display(mx->mlx_c);
-	while (mx->info->cy)
-	{
-		free(mx->info->cy);
-		mx->info->cy = mx->info->cy->next;
-	}
-	if (mx->info->pl)
-		free(mx->info->pl);
-	if (mx->info->sp)
-		free(mx->info->sp);
-	if (mx->info)
-		free(mx->info);
+	ft_free_info(&mx->info);
+	// free info
+	// while (mx->info->cy)
+	// {
+	// 	free(mx->info->cy);
+	// 	mx->info->cy = mx->info->cy->next;
+	// }
+	// if (mx->info->pl)
+	// 	free(mx->info->pl);
+	// if (mx->info->sp)
+	// 	free(mx->info->sp);
+	// if (mx->info)
+	// 	free(mx->info);
 	free(mx->mlx_c);
+	free(mx);
 	exit(0);
 }
 

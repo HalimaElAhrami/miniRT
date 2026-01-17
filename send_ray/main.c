@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   main.c                                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: h-el-ahr <h-el-ahr@student.1337.ma>        +#+  +:+       +#+        */
+/*   By: lasoubai <lasoubai@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/11 07:34:48 by lasoubai          #+#    #+#             */
-/*   Updated: 2026/01/15 14:51:25 by h-el-ahr         ###   ########.fr       */
+/*   Updated: 2026/01/17 14:20:11 by lasoubai         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -35,12 +35,16 @@ int	main(int ac, char **av)
 		return (1);
 	if (read_file(av[1], &info))
 	{
+		ft_free_info(&info);
 		printf("reading file fail\n");
 		return (1);
 	}
 	mx = malloc(sizeof(t_mlx));
 	if (!mx)
+	{
+		ft_free_info(&info);
 		return (1);
+	}
 	ft_bzero(mx, sizeof(t_mlx));
 	mx->name = av[1];
 	mx->info = info;

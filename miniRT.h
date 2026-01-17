@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   miniRT.h                                           :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: h-el-ahr <h-el-ahr@student.1337.ma>        +#+  +:+       +#+        */
+/*   By: lasoubai <lasoubai@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/11 07:35:24 by lasoubai          #+#    #+#             */
-/*   Updated: 2026/01/15 14:53:56 by h-el-ahr         ###   ########.fr       */
+/*   Updated: 2026/01/17 14:46:34 by lasoubai         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -97,11 +97,6 @@ typedef struct s_light
     t_color color;
 }t_light;
 
-// typedef struct s_ligt{
-// 	t_vect l;
-// 	// t_color *col;
-// } t_ligt;
-
 typedef struct s_sp
 {
     t_vect center;
@@ -136,9 +131,6 @@ typedef struct s_info
     t_ambient  Ambient;
     t_camera camera;
     t_light light;
-    int nb_sp;
-    int nb_cy;
-    int nb_pl;
     t_sp *sp;
     t_pl *pl;
     t_cy *cy;
@@ -184,27 +176,49 @@ typedef  struct  init
 
 //  ************ parssing ************
 
-int check_store_A(char **sp_line, t_info **scene_inf);
-int check_stor_c(char **sp_line, t_info **scene_inf);
-int check_store_l(char **sp_line, t_info **scene_inf);
-int pars(char *line , t_info **scene_inf, int *i_obj);
+            //----------- parssing utils ------------
+         
+int pars(char *line , t_info **scene_inf);
 int read_file(char *file,t_info **scene_info);
-int check_store_sp(char **sp_line, t_info **scene_inf);
-int check_store_pl(char **sp_line, t_info **scene_inf);
-int check_store_cy(char **sp_line, t_info **scene_inf);
-//  ------ parssing utils ------
-
 float ft_atof(char *str);
-int check_file_name(char *str);
-void store_info_sp(t_sp *sp,char **sp_coord,char **sp_color);
-void store_light_info(char **sp_light_p, char **sp_color, t_info **scene_inf);
-void store_camera_info(t_info **scene_inf, char **sp_coord, char **sp_n_v);
 int check_num(char *str);
 int check_nb_arg(char **line, int m);
 int  check_color(float r, float g, float b);
 int check_coord(float x, float y, float z);
-void   store_cy_info(t_cy *cy,char** sp_coord,char **sp_nrml_v,char **sp_color);
-void  store_pl_info(t_pl *pl,char **sp_coord,char **sp_nrml_v,char **sp_color);
+
+                 
+            //--------check store----------
+int check_store_A(char **sp_line, t_info **scene_inf);
+int check_stor_c(char **sp_line, t_info **scene_inf);
+int check_store_l(char **sp_line, t_info **scene_inf);
+int check_store_sp(char **sp_line, t_info **scene_inf);
+int check_store_pl(char **sp_line, t_info **scene_inf);
+int check_store_cy(char **sp_line, t_info **scene_inf);
+        
+            //--------store----------------
+int store_ambient(char **sp_clor, t_info **scene_inf, char **sp_line);
+int stor_camera(char ** sp_n_v,char **sp_coord,t_info **scene_inf);
+int store_light(char **sp_light_p, char **sp_color, t_info **scene_inf,char **sp_line);
+void    store_info_sp(t_sp *sp,char **sp_coord,char **sp_color);
+void    store_light_info(char **sp_light_p, char **sp_color, t_info **scene_inf);
+void    store_camera_info(t_info **scene_inf, char **sp_coord, char **sp_n_v);
+void    store_cy_info(t_cy *cy,char** sp_coord,char **sp_nrml_v,char **sp_color);
+void    store_pl_info(t_pl *pl,char **sp_coord,char **sp_nrml_v,char **sp_color);
+
+            //------multiple object---------
+
+t_sp *new_sp_node(t_sp sp_);
+t_pl *new_pl_node(t_pl pl);
+t_cy *new_cy_node(t_cy cy);
+void add_back_sp(t_info **scene_inf,t_sp sp);
+void add_back_pl(t_info **scene_inf, t_pl pl);
+void add_back_cy(t_info **scene_inf, t_cy cy);
+//=========================== Free memory========================
+// void ft_free_sp(t_sp** sp_top);
+// void ft_free_cy(t_cy** cy_top);
+// void ft_free_pl(t_pl** pl_top);
+void ft_free_ptr_array(char **arr);
+void ft_free_info(t_info **info);
 
 
 // ============== send ray =========
@@ -236,12 +250,5 @@ t_color shdow(t_ray ray, t_info *info, t_hit hit);
 t_vect get_sphere_normal(t_sp sphere, t_vect hit_point);
 t_vect get_cylinder_normal(t_cy cylinder, t_vect hit_point);
 t_vect get_plane_normal(t_pl plane,t_ray ray);
-//=========================== add to parssing
-
-t_sp *new_sp_node(t_sp sp_);
-t_pl *new_pl_node(t_pl pl);
-t_cy *new_cy_node(t_cy cy);
-t_sp *add_back(t_sp *sp_new,t_sp* sp);
-
 
 #endif
