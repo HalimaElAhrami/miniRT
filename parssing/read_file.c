@@ -45,23 +45,22 @@ static int	ft_read(int fd, t_info **scene_info, int *flag)
 		if (pars(line, scene_info, &flag))
 		{
 			printf("invalid file\n");
-			save_ptr(NULL,1);
+			save_ptr(NULL, 1);
 			free(line);
 			return (1);
 		}
 		free(line);
 		line = get_next_line(fd);
 	}
-	if(line)
+	if (line)
 		free(line);
-	
 	return (0);
 }
 
 int	read_file(char *file, t_info **scene_info)
 {
 	int	fd;
-	int flag;
+	int	flag;
 
 	flag = 0;
 	(*scene_info)->sp = NULL;
@@ -77,10 +76,9 @@ int	read_file(char *file, t_info **scene_info)
 	if (fd == -1)
 		return ((ft_free_info(scene_info), printf("failed open file\n"), 1));
 	if (ft_read(fd, scene_info, &flag))
-			return ((close(fd), ft_free_info(scene_info), 1));
+		return ((close(fd), ft_free_info(scene_info), 1));
 	close(fd);
-	printf("%d\n" ,flag);
-	if (flag != 3)
-		return ((printf("missing element\n"),ft_free_info(scene_info), 1));
+	if (flag < 4)
+		return ((printf("missing element\n"), ft_free_info(scene_info), 1));
 	return (0);
 }

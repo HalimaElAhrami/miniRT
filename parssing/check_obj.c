@@ -49,7 +49,7 @@ int	check_store_sp(char **sp_line, t_info **scene_inf)
 	sp_color = ft_split(sp_line[3], ',');
 	if (!sp_coord || !sp_color)
 	{
-		if(sp_color)
+		if (sp_color)
 			ft_free_ptr_array(sp_color);
 		if (sp_coord)
 			ft_free_ptr_array(sp_coord);

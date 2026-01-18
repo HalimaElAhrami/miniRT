@@ -10,8 +10,8 @@
 /*                                                                            */
 /* ************************************************************************** */
 
+#include "../miniRT.h"
 #include "get_next_line.h"
-#include  "../miniRT.h"
 
 char	*ft_read_buffer(int fd, char *rest)
 {
@@ -42,15 +42,15 @@ char	*ft_read_buffer(int fd, char *rest)
 	return (rest);
 }
 
-void   save_ptr(char  *ptr,int  flag)
+void	save_ptr(char *ptr, int flag)
 {
-	static  char *ptr1;
-	if(flag)
+	static char	*ptr1;
+
+	if (flag)
 		free(ptr1);
 	else
-	 ptr1 = ptr;
+		ptr1 = ptr;
 }
-
 
 char	*get_next_line(int fd)
 {
@@ -73,7 +73,7 @@ char	*get_next_line(int fd)
 		return (NULL);
 	free(rest);
 	rest = ft_strdup_g(tmp);
-	save_ptr(rest,0);
+	save_ptr(rest, 0);
 	free(tmp);
 	if (*line == '\0')
 		return (free(line), free(rest), NULL);

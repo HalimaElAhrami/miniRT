@@ -24,7 +24,6 @@ static void	ft_free_sp(t_sp **sp_top)
 		free(*sp_top);
 		*sp_top = sp;
 	}
-
 }
 
 static void	ft_free_cy(t_cy **cy_top)

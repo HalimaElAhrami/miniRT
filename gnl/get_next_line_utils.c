@@ -53,7 +53,7 @@ char	*ft_strjoin_g(char *rest, char *rd)
 	int		i;
 	char	*p;
 
-	p = malloc (len(rest) + len(rd) + 1);
+	p = malloc(len(rest) + len(rd) + 1);
 	if (p == NULL)
 		return (NULL);
 	i = 0;

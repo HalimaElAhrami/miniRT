@@ -14,14 +14,14 @@
 # define GET_NEXT_LINE_H
 
 # ifndef BUFFER_SIZE
-#  define BUFFER_SIZE  1
+#  define BUFFER_SIZE 1
 # endif
 
-# include <stdio.h>
-# include <unistd.h>
-# include <stdlib.h>
 # include <fcntl.h>
 # include <limits.h>
+# include <stdio.h>
+# include <stdlib.h>
+# include <unistd.h>
 
 char	*get_next_line(int fd);
 int		len(char *str);
@@ -29,6 +29,6 @@ char	*ft_strdup_g(char *str);
 char	*ft_strjoin_g(char *rest, char *rd);
 char	*ft_strch(char *rest, char nl);
 char	*ft_substr_g(char *rest, int start, int ln);
-void   save_ptr(char  *ptr,int  flag);
+void	save_ptr(char *ptr, int flag);
 
 #endif

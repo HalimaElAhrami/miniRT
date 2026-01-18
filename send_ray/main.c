@@ -16,10 +16,9 @@ t_info	*init_info(void)
 {
 	t_info	*info;
 
-	info = ft_calloc(1,sizeof(t_info));
+	info = ft_calloc(1, sizeof(t_info));
 	if (!info)
 		return (NULL);
-	
 	return (info);
 }
 

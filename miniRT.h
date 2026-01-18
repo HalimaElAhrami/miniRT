@@ -19,8 +19,8 @@
 # include <math.h>
 # include <stdio.h>
 
-# define H 80
-# define W 80
+# define H 500
+# define W 500
 
 typedef struct s_img
 {
@@ -120,7 +120,7 @@ typedef struct s_info
 	t_sp		*sp;
 	t_pl		*pl;
 	t_cy		*cy;
-	void  		*ptr;
+	void		*ptr;
 }				t_info;
 
 typedef struct s_mlx
