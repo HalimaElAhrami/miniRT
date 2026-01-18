@@ -6,7 +6,7 @@
 /*   By: lasoubai <lasoubai@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/09 11:07:38 by lasoubai          #+#    #+#             */
-/*   Updated: 2026/01/15 16:46:18 by lasoubai         ###   ########.fr       */
+/*   Updated: 2026/01/18 00:46:16 by lasoubai         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,7 +14,7 @@
 # define GET_NEXT_LINE_H
 
 # ifndef BUFFER_SIZE
-#  define BUFFER_SIZE  5
+#  define BUFFER_SIZE  1
 # endif
 
 # include <stdio.h>
@@ -29,5 +29,6 @@ char	*ft_strdup_g(char *str);
 char	*ft_strjoin_g(char *rest, char *rd);
 char	*ft_strch(char *rest, char nl);
 char	*ft_substr_g(char *rest, int start, int ln);
+void   save_ptr(char  *ptr,int  flag);
 
 #endif

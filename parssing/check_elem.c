@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   check_elem.c                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: h-el-ahr <h-el-ahr@student.1337.ma>        +#+  +:+       +#+        */
+/*   By: lasoubai <lasoubai@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/01 15:06:38 by lasoubai          #+#    #+#             */
-/*   Updated: 2026/01/17 22:42:23 by h-el-ahr         ###   ########.fr       */
+/*   Updated: 2026/01/18 11:33:35 by lasoubai         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -48,7 +48,7 @@ int	check_stor_c(char **sp_line, t_info **scene_inf)
 	if (rep == 1 || check_nb_arg(sp_line, 4) || check_num(sp_line[3])
 		|| sp_line[3][0] == '\n')
 	{
-		printf("repeted C");
+		printf("repeted C\n");
 		return (1);
 	}
 	rep += 1;
@@ -73,7 +73,7 @@ int	check_store_l(char **sp_line, t_info **scene_inf)
 
 	if (rep == 1)
 	{
-		printf("repeted L");
+		printf("repeted L\n");
 		return (1);
 	}
 	rep += 1;

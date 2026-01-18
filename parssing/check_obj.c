@@ -6,7 +6,7 @@
 /*   By: lasoubai <lasoubai@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/09 17:13:56 by lasoubai          #+#    #+#             */
-/*   Updated: 2026/01/17 14:26:59 by lasoubai         ###   ########.fr       */
+/*   Updated: 2026/01/18 11:30:10 by lasoubai         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -45,8 +45,6 @@ int	check_store_sp(char **sp_line, t_info **scene_inf)
 	char	**sp_color;
 	t_sp	sp;
 
-	// if (check_nb_arg(sp_line, 4))
-	//     return (1);
 	sp_coord = ft_split(sp_line[1], ',');
 	sp_color = ft_split(sp_line[3], ',');
 	if (!sp_coord || !sp_color)
@@ -81,8 +79,6 @@ int	check_store_pl(char **sp_line, t_info **scene_inf)
 	char	**sp_nrml_v;
 	t_pl	pl;
 
-	//    if (check_nb_arg(sp_line, 4))
-	//         return (1);
 	sp_coord = ft_split(sp_line[1], ',');
 	sp_nrml_v = ft_split(sp_line[2], ',');
 	sp_color = ft_split(sp_line[3], ',');
@@ -111,8 +107,6 @@ int	check_store_cy(char **sp_line, t_info **scene_inf)
 	int		i;
 	t_cy	cy;
 
-	// if (check_nb_arg(sp_line, 6))
-	//     return (1);
 	sp_coord = ft_split(sp_line[1], ',');
 	sp_nrml_v = ft_split(sp_line[2], ',');
 	sp_color = ft_split(sp_line[5], ',');

@@ -6,14 +6,13 @@
 /*   By: lasoubai <lasoubai@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/29 20:34:16 by lasoubai          #+#    #+#             */
-/*   Updated: 2026/01/17 11:20:14 by lasoubai         ###   ########.fr       */
+/*   Updated: 2026/01/18 11:21:40 by lasoubai         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../miniRT.h"
 
 
-// what i need to handl in atof
 float ft_atof(char *str)
 {
     int				i;
@@ -36,10 +35,6 @@ float ft_atof(char *str)
 	while (str[i] <= '9' && str[i] >= '0')
 	{
 		f = f * 10 + str[i] - 48;
-		// if (f >= LONG_MAX && sign == 1)
-		// 	return (-1);
-		// if (f > LONG_MAX && sign == -1)
-		// 	return (0);
 		i++;
 	}
     if (str[i] == '.')
@@ -62,14 +57,11 @@ float ft_atof(char *str)
 }
 int check_num(char *str)
 {
-	int i;//check the implementation
+	int i;
 	
 	i = 0;
 	while (str[i])
 	{
-		// if ((str[i] == '.' && str[i + 1] == '.')
-		// || (i > 0 && !ft_isdigit(str[i])) && str[i] != '\n') //&& (!str[i + 1] || str[i + 1] == '.')
-		// 	return (1);
 		 if (ft_isdigit(str[i]) || str[i] == '.' || str[i] == '\n' 
 		|| str[0] == '-')
 			i++;

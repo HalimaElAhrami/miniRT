@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   pars.c                                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: h-el-ahr <h-el-ahr@student.1337.ma>        +#+  +:+       +#+        */
+/*   By: lasoubai <lasoubai@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/30 07:57:51 by lasoubai          #+#    #+#             */
-/*   Updated: 2026/01/17 22:35:55 by h-el-ahr         ###   ########.fr       */
+/*   Updated: 2026/01/18 11:35:41 by lasoubai         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -29,7 +29,7 @@ static int	pars_object(t_info **scene_inf, char **sp_line)
 		if (check_store_cy(sp_line, scene_inf))
 		{
 			printf("invalide cy\n");
-			return (1);
+			return (1);					
 		}
 	}
 	return (0);
@@ -41,7 +41,6 @@ static int	pars_paramt(t_info **scene_inf, char **sp_line)
 	{
 		if (check_store_a(sp_line, scene_inf))
 		{
-			ft_free_info(scene_inf);
 			return (1);
 		}
 	}
@@ -49,7 +48,6 @@ static int	pars_paramt(t_info **scene_inf, char **sp_line)
 	{
 		if (check_stor_c(sp_line, scene_inf))
 		{
-			ft_free_info(scene_inf);
 			return (1);
 		}
 	}
@@ -57,7 +55,6 @@ static int	pars_paramt(t_info **scene_inf, char **sp_line)
 	{
 		if (check_store_l(sp_line, scene_inf))
 		{
-			ft_free_info(scene_inf);
 			return (1);
 		}
 	}
@@ -70,9 +67,8 @@ int	pars(char *line, t_info **scene_inf)
 	int		i;
 
 	i = 0;
-	while (line[i] == ' ')
-		i++;
-	line = &line[i];
+	if(!line)
+		return(0);
 	if (line[i] == '\0' || line[i] == '\n')
 		return (0);
 	sp_line = NULL;

@@ -6,11 +6,12 @@
 /*   By: lasoubai <lasoubai@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/09 11:13:31 by lasoubai          #+#    #+#             */
-/*   Updated: 2026/01/17 04:34:42 by lasoubai         ###   ########.fr       */
+/*   Updated: 2026/01/18 00:45:41 by lasoubai         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "get_next_line.h"
+#include  "../miniRT.h"
 
 char	*ft_read_buffer(int fd, char *rest)
 {
@@ -41,6 +42,16 @@ char	*ft_read_buffer(int fd, char *rest)
 	return (rest);
 }
 
+void   save_ptr(char  *ptr,int  flag)
+{
+	static  char *ptr1;
+	if(flag)
+		free(ptr1);
+	else
+	 ptr1 = ptr;
+}
+
+
 char	*get_next_line(int fd)
 {
 	static char	*rest;
@@ -62,6 +73,7 @@ char	*get_next_line(int fd)
 		return (NULL);
 	free(rest);
 	rest = ft_strdup_g(tmp);
+	save_ptr(rest,0);
 	free(tmp);
 	if (*line == '\0')
 		return (free(line), free(rest), NULL);

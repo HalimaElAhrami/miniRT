@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   read_file.c                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: h-el-ahr <h-el-ahr@student.1337.ma>        +#+  +:+       +#+        */
+/*   By: lasoubai <lasoubai@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/30 14:50:15 by lasoubai          #+#    #+#             */
-/*   Updated: 2026/01/17 22:36:44 by h-el-ahr         ###   ########.fr       */
+/*   Updated: 2026/01/18 00:46:38 by lasoubai         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -45,6 +45,8 @@ static int	ft_read(int fd, t_info **scene_info)
 		if (pars(line, scene_info))
 		{
 			printf("invalid file\n");
+			printf("---%s\n",line);
+			save_ptr(NULL,1);
 			free(line);
 			return (1);
 		}

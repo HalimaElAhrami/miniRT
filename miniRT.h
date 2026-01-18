@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   miniRT.h                                           :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: h-el-ahr <h-el-ahr@student.1337.ma>        +#+  +:+       +#+        */
+/*   By: lasoubai <lasoubai@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/11 07:35:24 by lasoubai          #+#    #+#             */
-/*   Updated: 2026/01/17 22:46:02 by h-el-ahr         ###   ########.fr       */
+/*   Updated: 2026/01/18 00:50:13 by lasoubai         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,8 +19,8 @@
 # include <math.h>
 # include <stdio.h>
 
-# define H 800
-# define W 800
+# define H 80
+# define W 80
 
 typedef struct s_img
 {
@@ -120,6 +120,7 @@ typedef struct s_info
 	t_sp		*sp;
 	t_pl		*pl;
 	t_cy		*cy;
+	void  		*ptr;
 }				t_info;
 
 typedef struct s_mlx
