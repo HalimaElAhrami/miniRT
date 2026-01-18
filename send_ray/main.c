@@ -6,7 +6,7 @@
 /*   By: lasoubai <lasoubai@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/11 07:34:48 by lasoubai          #+#    #+#             */
-/*   Updated: 2026/01/18 00:48:59 by lasoubai         ###   ########.fr       */
+/*   Updated: 2026/01/18 12:07:41 by lasoubai         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,9 +16,10 @@ t_info	*init_info(void)
 {
 	t_info	*info;
 
-	info = malloc(sizeof(t_info));
+	info = ft_calloc(1,sizeof(t_info));
 	if (!info)
 		return (NULL);
+	
 	return (info);
 }
 

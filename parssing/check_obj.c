@@ -6,7 +6,7 @@
 /*   By: lasoubai <lasoubai@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/09 17:13:56 by lasoubai          #+#    #+#             */
-/*   Updated: 2026/01/18 11:30:10 by lasoubai         ###   ########.fr       */
+/*   Updated: 2026/01/18 13:09:59 by lasoubai         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -55,13 +55,8 @@ int	check_store_sp(char **sp_line, t_info **scene_inf)
 			ft_free_ptr_array(sp_coord);
 		return (1);
 	}
-		
 	if (loop_check_num(sp_coord, sp_color, NULL) != 3)
-	{
-		ft_free_ptr_array(sp_color);
-		ft_free_ptr_array(sp_coord);
-		return (1);
-	}
+		return ((ft_free_ptr_array(sp_color), ft_free_ptr_array(sp_coord), 1));
 	sp.ray = ft_atof(sp_line[2]) / 2;
 	store_info_sp(&sp, sp_coord, sp_color);
 	if (check_color(sp.color.r, sp.color.g, sp.color.b))

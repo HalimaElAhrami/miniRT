@@ -6,7 +6,7 @@
 /*   By: lasoubai <lasoubai@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/11 07:35:24 by lasoubai          #+#    #+#             */
-/*   Updated: 2026/01/18 00:50:13 by lasoubai         ###   ########.fr       */
+/*   Updated: 2026/01/18 13:26:59 by lasoubai         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -162,7 +162,7 @@ typedef struct init
 
 //  ************ parssing ************
 
-int				pars(char *line, t_info **scene_inf);
+int				pars(char *line, t_info **scene_inf, int **flag);
 int				read_file(char *file, t_info **scene_info);
 float			ft_atof(char *str);
 int				check_num(char *str);
