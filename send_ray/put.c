@@ -40,6 +40,10 @@ static int	valid_rgb(int r, int g, int b)
 static void	ft_pixl(int x, int y, t_mlx *mx, t_info *info)
 {
 	t_ray	ray;
+void	ft_evant(t_mlx *mx)
+{
+	mlx_key_hook(mx->mlx_w, ft_key, mx);
+	mlx_hook(mx-
 	t_hit	hit;
 
 	ray = send_ray(x, y, info);

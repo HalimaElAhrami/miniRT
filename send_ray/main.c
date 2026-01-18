@@ -39,7 +39,6 @@ int	main(int ac, char **av)
 	mx = malloc(sizeof(t_mlx));
 	if (!mx)
 		return ((ft_free_info(&info), 1));
-	ft_bzero(mx, sizeof(t_mlx));
 	mx->name = av[1];
 	mx->info = info;
 	ft_init(mx);

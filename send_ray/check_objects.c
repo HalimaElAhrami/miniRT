@@ -14,7 +14,7 @@
 
 static void	hit_sphere(t_sp *sp, t_ray ray, t_hit *hit)
 {
-	t_vect	p;
+	t_vect	p_interc;
 
 	while (sp)
 	{
@@ -22,8 +22,8 @@ static void	hit_sphere(t_sp *sp, t_ray ray, t_hit *hit)
 		if (sp->t > 0 && sp->t < hit->t)
 		{
 			hit->t = sp->t;
-			p = ray_equation(ray.origine, ray.direct, hit->t);
-			hit->normal = get_sphere_normal(*sp, p);
+			p_interc = ray_equation(ray.origine, ray.direct, hit->t);
+			hit->normal = get_sphere_normal(*sp, p_interc);
 			hit->color = sp->color;
 		}
 		sp = sp->next;
