@@ -19,5 +19,5 @@ pl 0,0,-15     0,-1,0     0,255,0
 
 # Cylinder: center (base), axis, diameter, height, color
 # cy 0,0,15      0,1,0     5         10        0,0,255
-cy 0,2,0      0,1,0   3         8        0,255,255
+cy 0,2,0      1,1,0   3         8        0,255,255
 

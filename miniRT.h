@@ -208,6 +208,8 @@ void			ft_free_info(t_info **info);
 // ============== send ray =========
 t_ray			send_ray(float x, float y, t_info *info);
 float			check_cy_inters(t_cy *cy, t_ray ray);
+void			int_it(t_init *v);
+void			cy_quadratic(t_cy *cy, t_ray ray, t_vect oc, t_init *v);
 // ---------------------------------------------------------
 
 t_vect			add_vect(t_vect v1, t_vect v2);
