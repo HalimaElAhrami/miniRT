@@ -6,7 +6,7 @@
 /*   By: lasoubai <lasoubai@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/11 07:35:24 by lasoubai          #+#    #+#             */
-/*   Updated: 2026/01/18 13:26:59 by lasoubai         ###   ########.fr       */
+/*   Updated: 2026/01/19 06:27:38 by lasoubai         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -109,6 +109,7 @@ typedef struct s_cy
 	float		ray;
 	float		t;
 	float		height;
+	t_vect		cap_centr;
 	struct s_cy	*next;
 }				t_cy;
 
