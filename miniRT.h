@@ -6,7 +6,7 @@
 /*   By: lasoubai <lasoubai@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/11 07:35:24 by lasoubai          #+#    #+#             */
-/*   Updated: 2026/01/19 06:27:38 by lasoubai         ###   ########.fr       */
+/*   Updated: 2026/01/19 13:42:52 by lasoubai         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,8 +19,8 @@
 # include <math.h>
 # include <stdio.h>
 
-# define H 500
-# define W 500
+# define H 600
+# define W 600
 
 typedef struct s_img
 {
