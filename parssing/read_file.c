@@ -14,37 +14,29 @@
 
 static int	check_file_name(char *str)
 {
-	char	*name;
-	char	*ext;
+	int	fd;
 
-	if (ft_strchr(str, '/'))
-	{
-		name = ft_strchr(str, '/') + 1;
-		if (!name)
-			return (1);
-	}
-	ext = ft_strchr(name, '.');
-	if (!ext)
+	fd = open(str, O_RDONLY);
+	if (fd == -1)
 		return (1);
-	if (name[0] == '.' && name[1] == 'r' && name[2] == 't')
+	close(fd);
+	if (ft_strlen(str) <= 3)
 		return (1);
-	if (ext[1] == 'r' && ext[2] == 't' && !ext[3])
-		return (0);
-	else
+	if (str[ft_strlen(str) - 3] != '.' || str[ft_strlen(str) - 2] != 'r'
+		|| str[ft_strlen(str) - 1] != 't')
 		return (1);
 	return (0);
 }
 
-static int	ft_read(int fd, t_info **scene_info, int *flag)
+static int	ft_read(int fd, t_info **scene_info, int *flag, int *nobj)
 {
 	char	*line;
 
 	line = get_next_line(fd);
 	while (line)
 	{
-		if (pars(line, scene_info, &flag))
+		if (pars(line, scene_info, &flag, &nobj))
 		{
-			printf("invalid file\n");
 			save_ptr(NULL, 1);
 			free(line);
 			return (1);
@@ -52,8 +44,6 @@ static int	ft_read(int fd, t_info **scene_info, int *flag)
 		free(line);
 		line = get_next_line(fd);
 	}
-	if (line)
-		free(line);
 	return (0);
 }
 
@@ -61,24 +51,22 @@ int	read_file(char *file, t_info **scene_info)
 {
 	int	fd;
 	int	flag;
+	int	nobj;
 
 	flag = 0;
-	(*scene_info)->sp = NULL;
-	(*scene_info)->pl = NULL;
-	(*scene_info)->cy = NULL;
+	nobj = 0;
 	if (check_file_name(file))
 	{
 		ft_free_info(scene_info);
-		printf("invalid name of file\n");
 		return (1);
 	}
 	fd = open(file, O_RDONLY);
 	if (fd == -1)
-		return ((ft_free_info(scene_info), printf("failed open file\n"), 1));
-	if (ft_read(fd, scene_info, &flag))
+		return ((ft_free_info(scene_info), 1));
+	if (ft_read(fd, scene_info, &flag, &nobj))
 		return ((close(fd), ft_free_info(scene_info), 1));
 	close(fd);
-	if (flag < 4)
-		return ((printf("missing element\n"), ft_free_info(scene_info), 1));
+	if (flag != 3 || nobj < 1)
+		return ((ft_free_info(scene_info), 1));
 	return (0);
 }

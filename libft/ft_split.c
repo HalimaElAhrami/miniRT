@@ -6,13 +6,13 @@
 /*   By: lasoubai <lasoubai@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/11/02 09:20:55 by lasoubai          #+#    #+#             */
-/*   Updated: 2026/01/17 13:28:34 by lasoubai         ###   ########.fr       */
+/*   Updated: 2026/01/22 22:04:43 by lasoubai         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "libft.h"
 
-static int	count_row( char const *s, char c)
+static int	count_row(char const *s, char c, int *count)
 {
 	int	i;
 	int	j;
@@ -25,6 +25,8 @@ static int	count_row( char const *s, char c)
 		j++;
 	while (s[i + 1])
 	{
+		if (s[i] == c)
+			(*count)++;
 		if (s[i] == c && s[i + 1] != c)
 			j++;
 		i++;
@@ -79,7 +81,7 @@ static char	**ft_s(char const *s, char c, char **p, int row)
 		j = lstart;
 		while (s[j] && s[j] != c)
 			j++;
-		p[i] = (char *)malloc(sizeof(char ) * ((j - lstart) + 1));
+		p[i] = (char *)malloc(sizeof(char) * ((j - lstart) + 1));
 		if (p[i] == NULL)
 		{
 			ft_free(p, i);
@@ -97,10 +99,14 @@ char	**ft_split(char const *s, char c)
 {
 	int		row;
 	char	**p;
+	int		count;
 
+	count = 0;
 	if (!s)
 		return (NULL);
-	row = count_row(s, c);
+	row = count_row(s, c, &count);
+	if (c == ',' && count != 2)
+		return (NULL);
 	p = (char **)malloc(sizeof(char *) * (row + 1));
 	if (p == NULL)
 		return (NULL);

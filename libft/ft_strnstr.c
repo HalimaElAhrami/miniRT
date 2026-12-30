@@ -20,7 +20,7 @@ char	*ft_strnstr(const char *big, const char *little, size_t len)
 	i = 0;
 	j = 0;
 	if (*little == '\0')
-		return ((char *) big);
+		return ((char *)big);
 	if (big == NULL && len == 0)
 		return (NULL);
 	while (big[i] && i < len)
@@ -31,7 +31,7 @@ char	*ft_strnstr(const char *big, const char *little, size_t len)
 			j++;
 		}
 		if (little[j] == '\0')
-			return ((char *) &big[i]);
+			return ((char *)&big[i]);
 		i++;
 	}
 	return (NULL);

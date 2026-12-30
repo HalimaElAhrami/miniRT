@@ -56,7 +56,7 @@ static void	hit_plane(t_pl *pl, t_ray ray, t_hit *hit)
 		if (pl->t > 0 && pl->t < hit->t)
 		{
 			hit->t = pl->t;
-			hit->normal = get_plane_normal(*pl, ray);
+			hit->normal = get_plane_normal(*pl);
 			hit->color = pl->color;
 		}
 		pl = pl->next;

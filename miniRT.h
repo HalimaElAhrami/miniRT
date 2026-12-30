@@ -6,7 +6,7 @@
 /*   By: lasoubai <lasoubai@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/11 07:35:24 by lasoubai          #+#    #+#             */
-/*   Updated: 2026/01/19 13:42:52 by lasoubai         ###   ########.fr       */
+/*   Updated: 2026/01/22 21:25:14 by lasoubai         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,8 +19,9 @@
 # include <math.h>
 # include <stdio.h>
 
-# define H 600
-# define W 600
+# define H 800
+# define W 800
+# define UN __FLT_MAX__
 
 typedef struct s_img
 {
@@ -163,9 +164,9 @@ typedef struct init
 
 //  ************ parssing ************
 
-int				pars(char *line, t_info **scene_inf, int **flag);
+int				pars(char *line, t_info **scene_inf, int **flag, int **nobj);
 int				read_file(char *file, t_info **scene_info);
-float			ft_atof(char *str);
+float			ft_atof(char *nbr);
 int				check_num(char *str);
 int				check_nb_arg(char **line, int m);
 int				check_color(float r, float g, float b);
@@ -185,14 +186,14 @@ int				store_ambient(char **sp_clor, t_info **scene_inf,
 int				stor_camera(char **sp_n_v, char **sp_coord, t_info **scene_inf);
 int				store_light(char **sp_light_p, char **sp_color,
 					t_info **scene_inf, char **sp_line);
-void			store_info_sp(t_sp *sp, char **sp_coord, char **sp_color);
-void			store_light_info(char **sp_light_p, char **sp_color,
+int				store_info_sp(t_sp *sp, char **sp_coord, char **sp_color);
+int				store_light_info(char **sp_light_p, char **sp_color,
 					t_info **scene_inf);
-void			store_camera_info(t_info **scene_inf, char **sp_coord,
+int				store_camera_info(t_info **scene_inf, char **sp_coord,
 					char **sp_n_v);
-void			store_cy_info(t_cy *cy, char **sp_coord, char **sp_nrml_v,
+int				store_cy_info(t_cy *cy, char **sp_coord, char **sp_nrml_v,
 					char **sp_color);
-void			store_pl_info(t_pl *pl, char **sp_coord, char **sp_nrml_v,
+int				store_pl_info(t_pl *pl, char **sp_coord, char **sp_nrml_v,
 					char **sp_color);
 
 //------multiple object---------
@@ -234,6 +235,6 @@ int				check_shadow(t_info *info, t_vect hit_point, t_vect normal);
 t_color			shdow(t_ray ray, t_info *info, t_hit hit);
 t_vect			get_sphere_normal(t_sp sphere, t_vect hit_point);
 t_vect			get_cylinder_normal(t_cy cylinder, t_vect hit_point);
-t_vect			get_plane_normal(t_pl plane, t_ray ray);
+t_vect			get_plane_normal(t_pl plane);
 
 #endif

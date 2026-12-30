@@ -28,17 +28,17 @@ int	main(int ac, char **av)
 	t_mlx	*mx;
 
 	if (ac != 2)
-		return (1);
+		return ((ft_putstr_fd("Error\n", 2), 1));
 	if (W == 0 || H == 0)
-		return ((printf("H = 0 or W = 0\n"), 1));
+		return ((ft_putstr_fd("Error\n", 2), 1));
 	info = init_info();
 	if (!info)
-		return (1);
+		return ((ft_putstr_fd("Error\n", 2), 1));
 	if (read_file(av[1], &info))
-		return ((printf("reading file fail\n"), 1));
+		return ((ft_putstr_fd("Error\n", 2), 1));
 	mx = malloc(sizeof(t_mlx));
 	if (!mx)
-		return ((ft_free_info(&info), 1));
+		return ((ft_free_info(&info), ft_putstr_fd("Error\n", 2), 1));
 	mx->name = av[1];
 	mx->info = info;
 	ft_init(mx);

@@ -1,11 +1,11 @@
-NAME= miniRT
+NAME = miniRT
 
-CC= cc 
+CC = cc 
 
 CFLAGS = -Wall -Wextra -Werror
 
 LMATH = -lm
-LMLX = -I/usr/include/minilibx-linux -L/usr/include/minilibx-linux -lmlx_Linux -lX11 -lXext
+LMLX = -I/usr/include/minilibx-linux -L/usr/include/minilibx-linux -lmlx_Linux -lX11 -lXext 
 
 
 SRC= send_ray/main.c parssing/read_file.c parssing/utils.c parssing/check_elem.c \
@@ -14,7 +14,7 @@ SRC= send_ray/main.c parssing/read_file.c parssing/utils.c parssing/check_elem.c
 	parssing/check_obj.c send_ray/send_ray.c send_ray/vector.c  send_ray/cylindre.c\
 	send_ray/ray.c send_ray/hook.c send_ray/put.c send_ray/init.c send_ray/shadow.c\
 	send_ray/check_objects.c send_ray/check_shadow.c send_ray/vect_rest.c \
-	send_ray/shadow_rest.c free_memory.c send_ray/cylinder_rest.c
+	send_ray/shadow_rest.c free_memory.c send_ray/cylinder_rest.c parssing/atof.c
 
 
 OBJ= $(SRC:.c=.o)
@@ -30,7 +30,7 @@ $(NAME): $(OBJ)
 		$(CC) $(CFLAGS) $(OBJ) $(LIB) $(LMLX) $(LMATH) -o $(NAME)
 
 %.o: %.c miniRT.h
-	$(CC) $(FLAGS) $(LMLX) $(LMATH) -c $< -o $@
+	$(CC) $(CFLAGS) $(LMLX) $(LMATH) -c $< -o $@
 
 clean :
 	rm -f  $(OBJ)

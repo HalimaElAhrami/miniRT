@@ -28,7 +28,7 @@ char	*ft_strrchr(const char *s, int c)
 	while (j >= 0)
 	{
 		if (s[j] == (char)c)
-			return ((char *) &s[j]);
+			return ((char *)&s[j]);
 		--j;
 	}
 	return (NULL);

@@ -23,7 +23,7 @@ int	ft_close(t_mlx *mx)
 	exit(0);
 }
 
-static int	ft_key(int key, t_mlx *mx, t_info *scene_info)
+static int	ft_key(int key, t_mlx *mx)
 {
 	if (key == 65307)
 		ft_close(mx);

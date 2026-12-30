@@ -16,6 +16,8 @@ static void	pixel_put(t_img *img, int x, int y, int color)
 {
 	char	*dst;
 
+	if (x < 0 || W <= x || y < 0 || H <= y)
+		return ;
 	dst = img->pixel + (y * img->line_len + x * (img->bp / 8));
 	*(unsigned int *)dst = color;
 }

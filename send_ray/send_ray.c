@@ -20,15 +20,11 @@ t_vect	find_pxel_in_view_port(float x, float y, t_info *info)
 
 	half_h = tanf((info->camera.fov / 2) * (M_PI / 180.0));
 	ratio = (float)W / (float)H;
-	x = (x + 0.5) / (float)(W - 1);
-	y = (y + 0.5) / (float)(H - 1);
-	pixel_to_3d.x = (x * 2) - 1;
-	pixel_to_3d.y = 1 - (y * 2);
-	pixel_to_3d.z = 0;
-	pixel_to_3d.x *= ratio * half_h;
-	pixel_to_3d.y *= half_h;
-	info->camera.h = 2 * half_h;
-	info->camera.w = info->camera.h * ratio;
+	x = (x + 0.5f) / (float)(W);
+	y = (y + 0.5f) / (float)(H);
+	pixel_to_3d.x = ((x * 2) - 1) * ratio * half_h;
+	pixel_to_3d.y = ((y * 2) - 1) * half_h * -1;
+	pixel_to_3d.z = -1;
 	return (pixel_to_3d);
 }
 

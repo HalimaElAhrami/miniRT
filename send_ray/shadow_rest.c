@@ -25,7 +25,6 @@ t_vect	negate_vect(t_vect v)
 t_vect	get_cylinder_normal(t_cy cylinder, t_vect hit_point)
 {
 	float	dot_proj;
-	float	half_height;
 	t_vect	oc;
 	t_vect	projection;
 	t_vect	normal;
@@ -38,7 +37,7 @@ t_vect	get_cylinder_normal(t_cy cylinder, t_vect hit_point)
 	return (normal);
 }
 
-t_vect	get_plane_normal(t_pl plane, t_ray ray)
+t_vect	get_plane_normal(t_pl plane)
 {
 	return (normalization(plane.normal_v));
 }

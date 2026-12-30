@@ -14,9 +14,9 @@
 
 char	*ft_strmapi(char const *s, char (*f)(unsigned int, char))
 {
-	unsigned int		i;
-	size_t				l;
-	char				*p;
+	unsigned int	i;
+	size_t			l;
+	char			*p;
 
 	if (!s)
 		return (NULL);

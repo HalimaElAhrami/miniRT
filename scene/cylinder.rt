@@ -1,23 +1,12 @@
-# ------------------------
-# MiniRT Test Scene
-# ------------------------
 
-# Ambient light: ratio 0.2, color white
 A 0.6               255,255,255
 
-# Camera: position, orientation, fov
-C 0,10,0     0,-1,0     70
+C 0,0,0     0,0,1     70
 
-# Light: position, brightness, color
-L 0,0.0,-20   1               255,255,255
+L 0,10,-10   1               255,255,255
 
-# Sphere: center, diameter, color
-sp 2,-0,-5     2             255,255,255
+sp 4,0,10     2             255,255,255
 
-# Plane: point, normal, color
-pl 0,0,-15     0,-1,0     0,255,0
+cy 0,0,10      0,1,0   3         8        0,255,255
 
-# Cylinder: center (base), axis, diameter, height, color
-# cy 0,0,15      0,1,0     5         10        0,0,255
-cy 0,2,0      1,1,0   3         8        0,255,255
-
+pl 0,-10,15     0,1,0     0,255,0
